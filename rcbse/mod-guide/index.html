@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>r/CBSE // Mod Guide</title>
+  <meta name="description" content="moderator guide for r/CBSE">
+  <meta property="og:title" content="r/CBSE // Mod Guide">
+  <meta property="og:description" content="moderator guide for r/CBSE">
+  <meta property="og:image" content="https://rcbse.com/assets/discordbanner.png">
+  <meta property="og:url" content="https://rcbse.com/mod-guide/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="r/CBSE // Mod Guide">
+  <meta name="twitter:description" content="moderator guide for r/CBSE">
+  <meta name="twitter:image" content="https://rcbse.com/assets/discordbanner.png">
+  <link rel="icon" type="image/png" href="https://rcbse.com/assets/64x64.png" sizes="64x64">
+  <link rel="shortcut icon" type="image/png" href="https://rcbse.com/assets/64x64.png">
+  <link rel="apple-touch-icon" href="https://rcbse.com/assets/64x64.png">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('cbse-theme');
+        var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = stored ? stored : (systemDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        if (localStorage.getItem('cbse-sidebar') === 'closed') document.documentElement.classList.add('sidebar-collapsed');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../coc/style.css">
+  <link rel="stylesheet" href="../coc/boxes.css">
+</head>
+<body class="boxed">
+  <header class="nav">
+    <div class="nav-left">
+      <button type="button" class="nav-btn" id="sidebarToggle" aria-label="Toggle navigation panel" aria-expanded="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="9" y1="3" x2="9" y2="21"></line>
+        </svg>
+      </button>
+      <div class="nav-title">
+        <a href="https://reddit.com/r/CBSE">r/CBSE</a> <span>// Mod Guide</span>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <button type="button" class="nav-btn" id="asideToggle" aria-label="Toggle reference panel">
+        <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="15" y1="3" x2="15" y2="21"></line>
+        </svg>
+      </button>
+      <button type="button" class="nav-btn" id="themeToggle" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </button>
+      <button type="button" class="nav-link" id="menuLink" aria-expanded="false" aria-controls="sidebar">[menu]</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-search">
+        <input type="search" id="rulesSearch" placeholder="filter guide </>" autocomplete="off" spellcheck="false" aria-label="Filter guide">
+      </div>
+      <nav id="sidenav" aria-label="Guide index">
+        <a href="#overview" class="nav-link">Overview</a>
+        <a href="#start" class="nav-link">New Mods</a>
+        <a href="#principles" class="nav-link">Principles</a>
+        <a href="#ladder" class="nav-link">Enforcement Ladder</a>
+
+        <details>
+          <summary>Rule-by-Rule Guide</summary>
+          <div class="sub">
+            <a href="#rules">How to read it</a>
+            <a href="#rule-1">Rule 1 - Civil Discourse</a>
+            <a href="#rule-2">Rule 2 - No Disruption</a>
+            <a href="#rule-3">Rule 3 - Relevance &amp; Quality</a>
+            <a href="#rule-4">Rule 4 - Prohibited Content</a>
+            <a href="#rule-5">Rule 5 - Language Policy</a>
+            <a href="#rule-6">Rule 6 - Titles &amp; Flair</a>
+            <a href="#rule-7">Rule 7 - Meta &amp; Social Media</a>
+            <a href="#rule-8">Rule 8 - Misinformation</a>
+          </div>
+        </details>
+
+        <details>
+          <summary>Discord Commands</summary>
+          <div class="sub">
+            <a href="#commands">Syntax</a>
+            <a href="#cmd-punish">Punishing</a>
+            <a href="#cmd-undo">Undoing</a>
+            <a href="#cmd-cases">Cases &amp; case IDs</a>
+            <a href="#cmd-channel">Channel tools</a>
+            <a href="#cmd-bulk">Bulk tools</a>
+            <a href="#cmd-reports">Reports</a>
+          </div>
+        </details>
+
+        <a href="#reddit" class="nav-link">Reddit Actions</a>
+        <a href="#appeals" class="nav-link">Appeals &amp; ModMail</a>
+        <a href="#templates" class="nav-link">Templates</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <p class="page-title">Mod Guide</p>
+
+      <section id="overview">
+        <h2>Overview</h2>
+        <div class="panel">
+          <p>This guide is for r/CBSE moderators on Reddit and Discord. It covers how to apply the Code of Conduct, which action to take, how to use the Discord bot, and how to handle appeals. The page is public, so anyone can see how moderation works here.</p>
+          <p>The <a href="/coc/">Code of Conduct</a> is the rulebook and this is the manual for using it. If the two ever disagree, the Code of Conduct wins. Rule numbers below match it.</p>
+        </div>
+      </section>
+
+      <section id="start">
+        <h2>New mods</h2>
+        <div class="panel">
+          <ol>
+            <li>Read the whole Code of Conduct once, including the enforcement section. Then read this guide.</li>
+            <li>Learn the read-only commands first: <code>!userinfo</code>, <code>!warns</code>, <code>!caselist</code>, <code>!caseinfo</code>. They show you a member's history without changing anything.</li>
+            <li>Add <code>-r</code> to punishment commands while you're learning. It opens a review step before anything is executed.</li>
+            <li>When a case isn't clear, don't act on it. Ask another mod.</li>
+            <li>Never moderate a dispute you're part of. Hand it to someone else.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="principles">
+        <h2>Principles</h2>
+        <div class="panel">
+          <ol>
+            <li>Intent doesn't change whether something is a violation or how serious it is. "I didn't mean it that way" is not a defence.</li>
+            <li>The response depends on how bad it was and whether the person has done it before. Check their history before you act.</li>
+            <li>Treat similar cases the same way. If you're about to do something different from what the team usually does, say why in the case.</li>
+            <li>Record every action with a reason and proof. You aren't obliged to justify the intensity of an action taken in good faith, but anyone can appeal it, and the case is what the reviewer will read.</li>
+            <li>Mods follow <a class="rule-ref" href="/coc/#rule-1-3">Rule 1.3</a> as well. Be polite when enforcing, and don't argue with someone in public after acting. Point them to the appeal route.</li>
+            <li>If someone attacks you personally, don't decide their case yourself. <a class="rule-ref" href="/coc/#rule-7-1">Rule 7.1</a> covers attacks on mods; another mod should handle it.</li>
+            <li>Feedback about moderation goes through ModMail or the monthly meta threads <a class="rule-ref" href="/coc/#rule-7-1">[Rule 7.1]</a>. Don't debate decisions in ordinary threads or channels.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="ladder">
+        <h2>Enforcement ladder</h2>
+        <div class="panel">
+          <p>Pick the lowest step that fits the severity and the member's history. Skip steps for severe violations.</p>
+        </div>
+
+        <article id="ladder-steps">
+          <h3>The steps</h3>
+          <ol>
+            <li><strong>Remove or warn.</strong> First-time, low-severity issues such as an off-topic comment or a borderline-quality post. Remove the content, and warn if it helps.</li>
+            <li><strong>Timeout or mute.</strong> Repeated or moderate issues.</li>
+            <li><strong>Temporary ban.</strong> Repeated issues that have already had a timeout, or a moderate violation that deserves more than one.</li>
+            <li><strong>Permanent ban.</strong> Severe or malicious violations, or a pattern that hasn't stopped.</li>
+          </ol>
+          <p>The Code of Conduct doesn't fix durations. Scale them with severity and history, and put the reasoning in the reason field.</p>
+        </article>
+
+        <article id="ladder-severe">
+          <h3>Severe violations</h3>
+          <p>These can go straight to a temporary or permanent ban, with no warning needed:</p>
+          <ul>
+            <li>Hate speech, and harassment, exclusion, microaggressions or invalidating someone's identity <a class="rule-ref" href="/coc/#rule-1-2">[1.2]</a>.</li>
+            <li>Threats, inciting violence, and justifying rape or death <a class="rule-ref" href="/coc/#rule-1-1">[1.1]</a>.</li>
+            <li>Doxxing <a class="rule-ref" href="/coc/#rule-4-1">[4.1]</a>, and intimate media shared without consent, which is also reported to the platform <a class="rule-ref" href="/coc/#rule-4-1">[4.1]</a>.</li>
+            <li>Overtly predatory or creepy DMs <a class="rule-ref" href="/coc/#rule-1-4">[1.4]</a>.</li>
+            <li>Brigading and calls to brigade <a class="rule-ref" href="/coc/#rule-2-2">[2.2]</a>, and real-life disruption such as organising protests or events through the community <a class="rule-ref" href="/coc/#rule-2-4">[2.4]</a>.</li>
+          </ul>
+          <p>Bad-faith complaints about server branding and announcements <a class="rule-ref" href="/coc/#rule-7-1">[7.1]</a> are removed immediately without discussion. That's removal, not an automatic ban.</p>
+        </article>
+
+        <article id="ladder-compromised">
+          <h3>Compromised accounts</h3>
+          <p><strong>Look for:</strong> compromised accounts posting the same generic scam or promo message, such as the copy-pasted "MrBeast" giveaway text.</p>
+          <p><strong>Action:</strong> permanent ban, straight away. No warning, and no need to delete the messages first. Use <code>Rule 2.3 - compromised account</code> as the reason <a class="rule-ref" href="/coc/#rule-2-3">[2.3]</a>.</p>
+        </article>
+      </section>
+
+      <section id="rules">
+        <h2>Rule-by-rule guide</h2>
+        <div class="panel">
+          <p>Each entry says what to look for and the usual action. "Remove" means remove the content and give a reason that names the rule. All of this is at moderator discretion, so use the ladder above to decide how far to go.</p>
+        </div>
+      </section>
+
+      <section id="rule-1">
+        <h2><a class="rule-ref" href="/coc/#rule-1">Rule 1</a> - Civil discourse</h2>
+
+        <article id="rule-1-1">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-1-1">1.1</a></span>Violence, suicide &amp; serious crimes</h3>
+          <p><strong>Look for:</strong> calls for, or glorification of, violence against any person, group or animal; threats; justifying rape, death or similar crimes; promoting suicide or self-harm, or joking about it; jokes about serious crimes or inappropriate comments about minors; making light of pedophilia or CSA, including memes of accused public figures where the joke has nothing to do with their work.</p>
+          <p><strong>Action:</strong> remove. Threats, incitement and justifying rape or death are severe, so ban without warning. For jokes, warn first and escalate with history.</p>
+        </article>
+
+        <article id="rule-1-2">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-1-2">1.2</a></span>Inclusivity &amp; hateful conduct</h3>
+          <p><strong>Look for:</strong> hate speech, hateful imagery, slurs, stereotyping or bigotry based on race, ethnicity, birthplace, language, state, country, gender, sexual orientation, religion, caste or appearance; coded language and dog-whistles; harassment, exclusion, microaggressions, or invalidating someone's identity; jokes about orientation, gender or sex; mocking a religious figure to troll (modern-day public figures who claim godhood are exempt).</p>
+          <p><strong>Action:</strong> remove. Treat the first group as severe: temporary or permanent ban without a prior warning. Jokes about orientation, gender or sex are held to a stricter standard, and even mildly offensive ones can mean a lengthy timeout or a ban regardless of intent. Mocking a religious figure is a removal and a warning or timeout, depending on history.</p>
+        </article>
+
+        <article id="rule-1-3">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-1-3">1.3</a></span>Remember the human</h3>
+          <p><strong>Look for:</strong> personal attacks, name-calling, shill allegations, ad-hominem attacks, harmful tropes, dehumanising or degrading anyone, and retaliating instead of reporting.</p>
+          <p><strong>Action:</strong> remove, and warn on a first offence. Repeats go to a timeout and up the ladder. "They started it" isn't a defence, so act on everyone who broke the rule, not just the first person.</p>
+        </article>
+
+        <article id="rule-1-4">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-1-4">1.4</a></span>Harassment &amp; bullying</h3>
+          <p><strong>Look for:</strong> bullying, creepy or predatory behaviour, and unsolicited DMs, especially contact that continues after the person asked them to stop.</p>
+          <p><strong>Action:</strong> overtly predatory or creepy DMs are an immediate ban with no warning. Other unsolicited contact becomes harassment once it persists after being asked to stop: warn first, then timeout or ban if it continues. You can't see DMs, so ask the reporter for screenshots and attach them as proof.</p>
+        </article>
+      </section>
+
+      <section id="rule-2">
+        <h2><a class="rule-ref" href="/coc/#rule-2">Rule 2</a> - No disruption</h2>
+
+        <article id="rule-2-1">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-2-1">2.1</a></span>Community environment</h3>
+          <p><strong>Look for:</strong> content that discourages people from expressing themselves or lowers the value of the conversation, propaganda, derailing a thread with off-topic comments, and karma farming.</p>
+          <p><strong>Action:</strong> remove at discretion. Severity decides whether it stops at removal or goes further.</p>
+        </article>
+
+        <article id="rule-2-2">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-2-2">2.2</a></span>Content manipulation</h3>
+          <p><strong>Look for:</strong> vote manipulation; ban evasion; impersonation or any deceptive identity (parody accounts and fictional identities are fine); calls for brigading or witch-hunting; getting around AutoModerator with modified words or screenshots of deleted messages.</p>
+          <p><strong>Action:</strong> remove submissions from an account that's evading a ban, and the account may be banned again. If the person wants their original ban reconsidered, they contact the mods with their original username. Brigading is severe, and everyone in a group found raiding another community can be banned here too. Before acting on an AutoModerator circumvention, check whether the original removal was a false flag: screenshots of a harmless removed message are allowed.</p>
+        </article>
+
+        <article id="rule-2-3">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-2-3">2.3</a></span>Spam &amp; trolling</h3>
+          <p><strong>Look for:</strong> inflammatory or baiting content, link-dumping, posting in rapid succession, low-effort flooding, excessive emoji or GIFs on Discord, malicious links, fake engagement, and trolling.</p>
+          <p><strong>Action:</strong> remove, and warn on a first offence. For floods on Discord, a short mute is usually enough. Compromised accounts posting generic spam, like the copy-pasted "MrBeast" text, are banned on sight with no warning (see <a href="#ladder-compromised">Compromised accounts</a>).</p>
+        </article>
+
+        <article id="rule-2-4">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-2-4">2.4</a></span>Real-life disruption</h3>
+          <p><strong>Look for:</strong> anything that could cause actual disruption, such as organising a protest or inviting people to an event through the community.</p>
+          <p><strong>Action:</strong> remove and ban. The Code of Conduct says immediate bans.</p>
+        </article>
+
+        <article id="rule-2-5">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-2-5">2.5</a></span>No CFBR</h3>
+          <p><strong>Look for:</strong> "commenting for better reach" threads.</p>
+          <p><strong>Action:</strong> purge the thread and issue a strike to the poster. Note the strike on the member (<code>!usernotes</code> on Discord) so it can be counted later.</p>
+        </article>
+      </section>
+
+      <section id="rule-3">
+        <h2><a class="rule-ref" href="/coc/#rule-3">Rule 3</a> - Relevance &amp; quality</h2>
+
+        <article id="rule-3-1">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-3-1">3.1</a></span>Relevance</h3>
+          <p><strong>Look for:</strong> posts with no connection to academia or schooling, and Discord messages in the wrong channel.</p>
+          <p><strong>Action:</strong> this is a guideline and only occasionally enforced. On Discord, ask the member to move to the right channel; they're expected to cooperate. Don't punish for this unless they refuse.</p>
+        </article>
+
+        <article id="rule-3-2">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-3-2">3.2</a></span>Quality</h3>
+          <p><strong>Look for:</strong> random videos with little or no explanation, text posts of two or three words, and posts that add nothing to the community.</p>
+          <p><strong>Action:</strong> remove. No punishment needed.</p>
+        </article>
+
+        <article id="rule-3-3">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-3-3">3.3</a></span>Reposts</h3>
+          <p><strong>Look for:</strong> an already-posted link, or a different link with the same information.</p>
+          <p><strong>Action:</strong> remove the repost and keep whichever post has the most engagement, or the older one in a tie. Duplicates caused by Reddit or network glitches: keep one. If a repost carries real new information, point the poster to the original's comments. Constantly updating topics can get a megathread on request, and major topics affecting many people may get an exception.</p>
+        </article>
+
+        <article id="rule-3-4">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-3-4">3.4</a></span>Old content</h3>
+          <p><strong>Look for:</strong> old notices or outdated information presented as current.</p>
+          <p><strong>Action:</strong> remove, and link the current information if you have it. Check <a class="rule-ref" href="/coc/#rule-8">Rule 8</a> too.</p>
+        </article>
+
+        <article id="rule-3-5">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-3-5">3.5</a></span>Trends</h3>
+          <p><strong>Look for:</strong> a trend that has run its course or is crowding out real CBSE discussion.</p>
+          <p><strong>Action:</strong> remove. Trends expire on their own, whether or not a mod has called it.</p>
+        </article>
+      </section>
+
+      <section id="rule-4">
+        <h2><a class="rule-ref" href="/coc/#rule-4">Rule 4</a> - Prohibited content</h2>
+
+        <article id="rule-4-1">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-4-1">4.1</a></span>PII, intimate &amp; illegal media</h3>
+          <p><strong>Look for:</strong> doxxing (full name, location, email or phone, passwords, social handles, or anything else that identifies a person) shared without their consent, with public figures as the exception; intimate media shared without consent; transactions for illegal content such as drugs; pirated content, including links to pirated books, courses or material and to Telegram or WhatsApp groups and drives that share it. Discussion of illegal topics is fine.</p>
+          <p><strong>Action:</strong> remove immediately. Doxxing is severe: ban. Intimate media without consent: ban and report it to the platform immediately, and be especially strict where minors are involved. Illegal transactions and pirated content: remove.</p>
+        </article>
+
+        <article id="rule-4-2">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-4-2">4.2</a></span>Explicit or discomfiting media</h3>
+          <p><strong>Look for:</strong> pornography, erotica and other arousing or fictional NSFW content; sexual fantasies or fetishes, even when everyone in the conversation is comfortable; extreme gore that isn't blurred; NSFW or NSFL content that isn't marked.</p>
+          <p><strong>Action:</strong> remove. For porn and similar content, warn or temporarily ban depending on intensity. For gore, ask for it to be blurred or remove it. Casual discussion of adult topics is allowed at your discretion, and the more extreme it gets the more likely it is to go.</p>
+        </article>
+
+        <article id="rule-4-3">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-4-3">4.3</a></span>Self-promotion &amp; selling</h3>
+          <p><strong>Look for:</strong> advertisements, surveys, and any promotion of paid or free products or services that hasn't been verified through ModMail; buying, selling or trading books, study materials, courses and similar products.</p>
+          <p><strong>Action:</strong> remove immediately. Posting it again after a decline means stricter action. If someone asks to promote something, handle it in ModMail and record the outcome. Buying, selling and trading posts are removed.</p>
+        </article>
+
+        <article id="rule-4-4">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-4-4">4.4</a></span>Fundraisers &amp; surveys</h3>
+          <p><strong>Look for:</strong> fundraisers, especially ones using third-party payment methods or crowdfunding apps, and surveys or any links that ask for user data.</p>
+          <p><strong>Action:</strong> every fundraiser needs approval through ModMail. Health-condition fundraisers get a lighter check, but all of them need clear, verifiable information before you approve. Surveys have to be verified in advance or they're removed.</p>
+        </article>
+
+        <article id="rule-4-5">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-4-5">4.5</a></span>Political or religious discussion</h3>
+          <p><strong>Look for:</strong> mainstream, religious or gender politics, or other inflammatory political topics. Also religious debates, as opposed to casual mentions, and any reservation-related post.</p>
+          <p><strong>Action:</strong> these are mostly removed, with exceptions only where the discussion stays healthy. Politics tied to syllabus content is your call, based on the value it adds. Casual religious references ("May [X] bless you for this exam") and festival comments are fine. If a thread turns into a religious debate, lock it. Reservation-related posts are removed.</p>
+        </article>
+      </section>
+
+      <section id="rule-5">
+        <h2><a class="rule-ref" href="/coc/#rule-5">Rule 5</a> - Language policy</h2>
+        <article id="rule-5-1">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-5-1">5.1</a></span>Language policy</h3>
+          <p><strong>Look for:</strong> content in a language others in the thread can't follow. Every language spoken in India is allowed.</p>
+          <p><strong>Action:</strong> ask the author to provide a translation. It's mandatory once a mod asks. If it's ignored, remove the content and warn.</p>
+        </article>
+      </section>
+
+      <section id="rule-6">
+        <h2><a class="rule-ref" href="/coc/#rule-6">Rule 6</a> - Titles &amp; flair</h2>
+
+        <article id="rule-6-1">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-6-1">6.1</a></span>Titling</h3>
+          <p><strong>Look for:</strong> titles that don't accurately and completely describe the post. "Help Needed" isn't acceptable; a help post should name the subject, the chapter and the basics of the question.</p>
+          <p><strong>Action:</strong> ask the poster to fix the title, or remove the post. No punishment.</p>
+        </article>
+
+        <article id="rule-6-2">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-6-2">6.2</a></span>Flair &amp; roles</h3>
+          <p><strong>Look for:</strong> Discord identity roles, such as class and pronoun roles, that don't genuinely fit the member. Reddit flair is encouraged but optional.</p>
+          <p><strong>Action:</strong> ask the member to correct the role, and remove it if they don't. Escalate only for repeated misuse.</p>
+        </article>
+      </section>
+
+      <section id="rule-7">
+        <h2><a class="rule-ref" href="/coc/#rule-7">Rule 7</a> - Meta &amp; social media</h2>
+
+        <article id="rule-7-1">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-7-1">7.1</a></span>Meta content</h3>
+          <p><strong>Look for:</strong> posts about the community, its users or its moderation that go beyond a slight mention; feedback raised outside ModMail and the monthly meta threads; discussion that reopens past conflicts; links to posts in other subreddits that aren't NP links; personal attacks or grudge-driven callouts aimed at mods or community executives; bad-faith questioning, complaining, trolling or debates about server themes, branding, or awareness and solidarity announcements.</p>
+          <p><strong>Action:</strong> remove and point the member to ModMail or the meta thread. Branding and announcement complaints in bad faith are removed immediately without discussion. For attacks on mods, don't take the case yourself if you're the target; another mod decides. Fix non-NP links by replacing <code>www.reddit.com</code> with <code>np.reddit.com</code>.</p>
+        </article>
+
+        <article id="rule-7-2">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-7-2">7.2</a></span>Other social media content</h3>
+          <p><strong>Look for:</strong> content from Instagram, Facebook, WhatsApp, Quora, LinkedIn, X/Twitter and similar.</p>
+          <p><strong>Action:</strong> your discretion. Judge it by the rules that would apply to the same content posted directly.</p>
+        </article>
+      </section>
+
+      <section id="rule-8">
+        <h2><a class="rule-ref" href="/coc/#rule-8">Rule 8</a> - Misinformation</h2>
+
+        <article id="rule-8-1">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-8-1">8.1</a></span>Fact-check first</h3>
+          <p><strong>Look for:</strong> news, circulars, exam dates, syllabus changes or official updates that haven't been checked against official CBSE portals (<code>cbse.gov.in</code>) or an accredited publication, and rumours that cause confusion or academic panic.</p>
+          <p><strong>Action:</strong> remove, and point to the official source if you can find it.</p>
+        </article>
+
+        <article id="rule-8-2">
+          <h3><span class="num"><a class="rule-ref" href="/coc/#rule-8-2">8.2</a></span>Cite your sources</h3>
+          <p><strong>Look for:</strong> claims about grading criteria, paper leaks, datesheet releases or exam cancellations with no direct link to an official source, and screenshots of circulars that don't clearly show the official signature, circular number and date.</p>
+          <p><strong>Action:</strong> remove unverified or doctored media promptly and ask for a source. Escalate if it's repeated or clearly deliberate.</p>
+        </article>
+      </section>
+
+      <section id="commands">
+        <h2>Discord commands</h2>
+        <div class="panel">
+          <p>Sapphire handles moderation on Discord and creates a case for every ban, kick, mute and warn. Commands use the server prefix <code>!</code>. In the syntax below, <code>&lt;angle brackets&gt;</code> are required, <code>[square brackets]</code> are optional, and <code>|</code> means pick one. Users can be a mention or a user ID.</p>
+          <p>The full list is in the <a href="https://docs.sapph.xyz/#/moderation" target="_blank" rel="noopener noreferrer">Sapphire docs</a>.</p>
+        </div>
+
+        <article id="cmd-punish">
+          <h3>Punishing</h3>
+<pre><code>!ban  [user] [duration] [reason] [-r]
+!kick [user] [reason] [-r]
+!mute [user] [duration] [reason] [-r]
+!warn [user] [duration] [reason] [-r]</code></pre>
+          <ul>
+            <li>Leave the duration out and the server default applies, so set it yourself.</li>
+            <li>Always give a reason. A good format is the rule and a short description, such as <code>Rule 2.3 - link spam in #general</code>. It's stored on the case and is what the appeal reviewer will read.</li>
+            <li><code>-r</code> opens the punishment in a review window before it runs. Use it whenever you're not sure.</li>
+            <li>If reply-to-punish is on, replying to a message with the command punishes its author and saves the message as verified proof.</li>
+            <li>Mutes can be linked to Discord timeouts. Discord caps timeouts at 28 days, and Sapphire renews longer ones automatically.</li>
+          </ul>
+          <p><strong>Examples</strong></p>
+<pre><code>!warn @user Rule 1.4 - kept DMing after being asked to stop
+!mute @user 12h Rule 2.3 - link spam in #general
+!ban @user 7d Rule 1.2 - slur in #general
+!ban @user Rule 4.1 - doxxing another member</code></pre>
+          <p>If the server has predefined reasons, you can use an alias instead of typing the reason, for example <code>!mute @user r1</code>. They're managed with <code>!predefinedreasons</code>.</p>
+        </article>
+
+        <article id="cmd-undo">
+          <h3>Undoing</h3>
+<pre><code>!unban  &lt;user&gt; [reason]
+!unmute &lt;user&gt; [reason]
+!unwarn &lt;user&gt;</code></pre>
+          <ul>
+            <li><code>!unmute</code> closes all of a member's open mutes, and <code>!unwarn</code> closes all of their warns. Check <code>!warns</code> first if you only meant to remove one.</li>
+            <li>To reverse a single punishment, close its case with <code>!caseclose</code> instead.</li>
+          </ul>
+        </article>
+
+        <article id="cmd-cases">
+          <h3>Cases &amp; case IDs</h3>
+          <p>Every punishment gets a unique case ID. A case stores the ID, type (WARN, MUTE, KICK or BAN), the member, the reason, the duration, when it was created, who issued it, your proof, the member's last message (saved automatically as verified proof), and notes. It also keeps their last five messages per channel. A case is open until it expires or someone closes it.</p>
+<pre><code>!caseinfo [case id]
+!caselist [user] [user]
+!caseupdate [case id] [reason|time [reason]]
+!caseclose &lt;case id&gt; [reason]
+!casedelete &lt;case id&gt;
+!setproof [case id] &lt;proof&gt;
+!warns [user]
+!usernotes &lt;user&gt; [note to add]
+!userinfo [user]</code></pre>
+          <ul>
+            <li>Check <code>!warns</code>, <code>!caselist</code> and <code>!usernotes</code> before you punish anyone. That's the history the ladder depends on.</li>
+            <li>Proof should usually be a screenshot or a message link. Add it with <code>!setproof</code> if the automatic proof isn't enough.</li>
+            <li>Prefer <code>!caseclose</code> to <code>!casedelete</code>. Closing keeps the history, and deleting removes it. Only delete a case that was made by mistake.</li>
+            <li>When you appeal-review or change a case, use <code>!caseupdate</code> or <code>!usernotes</code> so the reason for the change is on record.</li>
+          </ul>
+        </article>
+
+        <article id="cmd-channel">
+          <h3>Channel tools</h3>
+<pre><code>!lock [channel] [reason] [+v|+t|+s]
+!unlock [channel] [reason] [+s]
+!lockall [reason] [+v|+t|+s]
+!unlockall [reason] [+l|+s]
+!purge &lt;count|time|message url/id&gt; [between second message url/id|user] [user]
+!setslowmode [channel] &lt;time&gt;</code></pre>
+          <ul>
+            <li><code>!lock</code> stops members sending messages or joining voice. Locking a voice channel disconnects everyone in it.</li>
+            <li><code>+v</code> and <code>+t</code> also revoke view and thread permissions, and <code>+s</code> locks silently, with no message in the channel.</li>
+            <li><code>!lockall</code> locks the channels set in the Sapphire dashboard. <code>!unlockall +l</code> unlocks only the ones <code>!lockall</code> locked.</li>
+            <li><code>!purge</code> deletes the last N messages, the last few minutes of messages, everything up to a message, or everything between two messages. Add a user to delete only theirs. Check the range first.</li>
+          </ul>
+        </article>
+
+        <article id="cmd-bulk">
+          <h3>Bulk tools</h3>
+<pre><code>!massban  &lt;user1&gt; [user2] ...
+!masskick &lt;user1&gt; [user2] ...
+!massmute &lt;user1&gt; [user2] ...
+!masswarn &lt;user1&gt; [user2] ...
+
+!nameban  &lt;name&gt; [-f]
+!namekick &lt;name&gt; [-f]
+!namemute &lt;name&gt; [-f]
+!namewarn &lt;name&gt; [-f]
+
+!timeban  &lt;created|joined&gt; &lt;time ago&gt; [duration] [reason]
+!timekick &lt;created|joined&gt; &lt;time ago&gt; [reason]
+!timemute &lt;created|joined&gt; &lt;time ago&gt; [duration] [reason]
+!timewarn &lt;created|joined&gt; &lt;time ago&gt; [reason]</code></pre>
+          <ul>
+            <li>These act on many members at once. They're for raids and spam waves, not for ordinary cases.</li>
+            <li>The <code>mass</code> commands take several users, and the duration and reason are set after you run them.</li>
+            <li>The <code>name</code> commands match everyone whose username or nickname starts with the name. Add <code>-f</code> to match the full name anywhere.</li>
+            <li>The <code>time</code> commands match everyone whose account was created, or who joined, within the time you give.</li>
+            <li>Double-check who the command will hit before you confirm.</li>
+          </ul>
+        </article>
+
+        <article id="cmd-reports">
+          <h3>Reports</h3>
+<pre><code>!report &lt;user|message url&gt; &lt;reason&gt; [comment]
+!report-blacklist &lt;show|add|remove&gt; [user id]
+!report-ignoreall
+!report-sendmissing</code></pre>
+          <ul>
+            <li>Members use <code>!report</code>. Reports show up in the mod channel with buttons to accept or ignore, run a command, open a case, or delete the message.</li>
+            <li><code>!report-blacklist</code> stops a member from using the command. <code>!report-ignoreall</code> clears every open report without notifying the reporters.</li>
+            <li>Report messages aren't meant to be deleted. <code>!report-sendmissing</code> brings back any that were.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="reddit">
+        <h2>Reddit actions</h2>
+
+        <article id="reddit-remove">
+          <h3>Removing content</h3>
+          <p>Remove the post or comment and choose a removal reason that names the rule. For low-severity issues, removal plus a warning is the first step.</p>
+        </article>
+
+        <article id="reddit-ban">
+          <h3>Banning</h3>
+          <p>Choose permanent or set a length. Put the rule and a short description in the private mod note, in the same format as on Discord (<code>Rule 2.3 - link spam</code>). The note you include in the ban message is shown to the user, so keep it factual and leave out personal details.</p>
+        </article>
+
+        <article id="reddit-lock">
+          <h3>Locking threads</h3>
+          <p>Lock a thread that turns into a religious debate <a class="rule-ref" href="/coc/#rule-4-5">[4.5]</a> rather than removing it. Remove only the comments that break a rule.</p>
+        </article>
+      </section>
+
+      <section id="appeals">
+        <h2>Appeals &amp; ModMail</h2>
+        <div class="panel">
+          <p>Members can appeal through <code>#support-ticket</code> on Discord (they need to join the server first) or through ModMail on Reddit. A good appeal includes the content in question and why they think the action was a mistake. A banned Discord member can't join the server to open a ticket, so point them to Reddit ModMail.</p>
+        </div>
+
+        <article id="appeals-steps">
+          <h3>Handling an appeal</h3>
+          <ol>
+            <li>Read the case (<code>!caseinfo</code>) or the Reddit mod note and modlog.</li>
+            <li>Read the content again, in context, against the rule that was cited.</li>
+            <li>Decide to uphold, reduce or reverse. Reverse or reduce when the action was a mistake or doesn't fit the member's history. "I didn't mean it" alone doesn't change the outcome, because intent isn't a mitigating factor.</li>
+            <li>Reply with the outcome and the rule number. Keep it short and don't argue.</li>
+            <li>Record the decision on the case (<code>!caseupdate</code> or <code>!usernotes</code>), and reverse with <code>!unban</code>, <code>!unmute</code> or <code>!caseclose</code> if needed.</li>
+          </ol>
+          <p>If you issued the original action, ask another mod to review the appeal.</p>
+        </article>
+
+        <article id="modmail-uses">
+          <h3>What else comes in through ModMail</h3>
+          <ul>
+            <li>Promotion, fundraiser and survey approvals <a class="rule-ref" href="/coc/#rule-4-3">[4.3]</a> <a class="rule-ref" href="/coc/#rule-4-4">[4.4]</a>.</li>
+            <li>Feedback about the community or moderation <a class="rule-ref" href="/coc/#rule-7-1">[7.1]</a>.</li>
+            <li>Ban-evasion reinstatement requests, which need the original username <a class="rule-ref" href="/coc/#rule-2-2">[2.2]</a>.</li>
+          </ul>
+          <p>One mod owns each thread. Reply on the same platform it came from, stay calm and brief, and never share a member's personal information.</p>
+        </article>
+      </section>
+
+      <section id="templates">
+        <h2>Templates</h2>
+        <div class="panel">
+          <p>Fill in everything in {braces}. Each block is Markdown, so it pastes straight into Reddit or Discord. Rule links look like <code>https://rcbse.com/coc/#rule-1-2</code>.</p>
+        </div>
+
+        <article id="tpl-action">
+          <h3>Removal or warning</h3>
+<pre class="md"><code>Hi - your {post/comment} was removed under [Rule {X.Y}](https://rcbse.com/coc/#rule-{X-Y}) of the Code of Conduct: {one line on what was wrong}.
+
+{No further action. / You've also been warned. / You've been timed out for {duration}.}
+
+If you think this was a mistake, you can appeal through ModMail.</code></pre>
+        </article>
+
+        <article id="tpl-ban">
+          <h3>Ban</h3>
+<pre class="md"><code>You've been banned from r/CBSE {for N days / permanently} under [Rule {X.Y}](https://rcbse.com/coc/#rule-{X-Y}): {one line on what was wrong}.
+
+You can appeal through Reddit ModMail. Include the content in question and why you believe the action was a mistake.</code></pre>
+        </article>
+
+        <article id="tpl-upheld">
+          <h3>Appeal upheld</h3>
+<pre class="md"><code>Thanks for appealing. We've reviewed the case and the action under [Rule {X.Y}](https://rcbse.com/coc/#rule-{X-Y}) stands: {one line on why}.</code></pre>
+        </article>
+
+        <article id="tpl-reversed">
+          <h3>Appeal reversed or reduced</h3>
+<pre class="md"><code>Thanks for appealing. We've reviewed the case and {reversed the action / reduced it to X}. {One line on why.}</code></pre>
+        </article>
+
+        <article id="tpl-approved">
+          <h3>Approved (promotion, fundraiser or survey)</h3>
+<pre class="md"><code>Thanks for reaching out. This is approved, so you can post it.</code></pre>
+        </article>
+
+        <article id="tpl-declined">
+          <h3>Declined (promotion, fundraiser or survey)</h3>
+<pre class="md"><code>Thanks for reaching out. We can't approve this as it stands: {reason}.
+
+Please don't post it until it's approved, because unapproved promotion is removed.</code></pre>
+        </article>
+      </section>
+
+      <footer class="content-foot">
+        r/CBSE Moderators / last updated october 30th, 2026
+        <div class="foot-links">
+          <a href="https://reddit.com/r/CBSE" target="_blank" rel="noopener noreferrer">Reddit</a>
+          <a href="https://discord.gg/zkphtqqSdG" target="_blank" rel="noopener noreferrer">Discord</a>
+          <a href="https://x.com/redditCBSE" target="_blank" rel="noopener noreferrer">Twitter</a>
+          <a href="https://www.reddit.com/message/compose?to=r/CBSE" target="_blank" rel="noopener noreferrer">ModMail</a>
+        </div>
+      </footer>
+    </main>
+
+    <aside class="aside" id="aside">
+      <div class="aside-sec">
+        <p class="aside-title">Community</p>
+        <div class="aside-stats">
+          <a class="stat" href="https://reddit.com/r/CBSE" target="_blank" rel="noopener noreferrer" aria-label="r/CBSE on Reddit">
+            <svg class="stat-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" role="img" aria-label="Subreddit members">
+              <path d="M6.167 8a.83.83 0 0 0-.83.83c0 .459.372.84.83.831a.831.831 0 0 0 0-1.661m1.843 3.647c.315 0 1.403-.038 1.976-.611a.23.23 0 0 0 0-.306.213.213 0 0 0-.306 0c-.353.363-1.126.487-1.67.487-.545 0-1.308-.124-1.671-.487a.213.213 0 0 0-.306 0 .213.213 0 0 0 0 .306c.564.563 1.652.61 1.977.61zm.992-2.807c0 .458.373.83.831.83s.83-.381.83-.83a.831.831 0 0 0-1.66 0z"/>
+              <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.828-1.165c-.315 0-.602.124-.812.325-.801-.573-1.9-.945-3.121-.993l.534-2.501 1.738.372a.83.83 0 1 0 .83-.869.83.83 0 0 0-.744.468l-1.938-.41a.2.2 0 0 0-.153.028.2.2 0 0 0-.086.134l-.592 2.788c-1.24.038-2.358.41-3.17.992-.21-.2-.496-.324-.81-.324a1.163 1.163 0 0 0-.478 2.224q-.03.17-.029.353c0 1.795 2.091 3.256 4.669 3.256s4.668-1.451 4.668-3.256c0-.114-.01-.238-.029-.353.401-.181.688-.592.688-1.069 0-.65-.525-1.165-1.165-1.165"/>
+            </svg>
+            <span class="stat-num" id="redditStat">427k</span>
+          </a>
+          <a class="stat" href="https://discord.gg/zkphtqqSdG" target="_blank" rel="noopener noreferrer" aria-label="r/CBSE on Discord">
+            <svg class="stat-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" role="img" aria-label="Discord members">
+              <path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612"/>
+            </svg>
+            <span class="stat-num" id="discordStat">8.2k</span>
+            <span class="stat-sub" id="discordOnline" hidden></span>
+          </a>
+          <a class="stat" href="https://x.com/redditCBSE" target="_blank" rel="noopener noreferrer" aria-label="@redditCBSE on X">
+            <svg class="stat-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" role="img" aria-label="X followers">
+              <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/>
+            </svg>
+            <span class="stat-num" id="twitterStat">519</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="aside-sec">
+        <p class="aside-title">Support</p>
+        <a href="https://www.reddit.com/message/compose?to=r/CBSE" target="_blank" rel="noopener noreferrer"><svg class="stat-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M6.167 8a.83.83 0 0 0-.83.83c0 .459.372.84.83.831a.831.831 0 0 0 0-1.661m1.843 3.647c.315 0 1.403-.038 1.976-.611a.23.23 0 0 0 0-.306.213.213 0 0 0-.306 0c-.353.363-1.126.487-1.67.487-.545 0-1.308-.124-1.671-.487a.213.213 0 0 0-.306 0 .213.213 0 0 0 0 .306c.564.563 1.652.61 1.977.61zm.992-2.807c0 .458.373.83.831.83s.83-.381.83-.83a.831.831 0 0 0-1.66 0z"/><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.828-1.165c-.315 0-.602.124-.812.325-.801-.573-1.9-.945-3.121-.993l.534-2.501 1.738.372a.83.83 0 1 0 .83-.869.83.83 0 0 0-.744.468l-1.938-.41a.2.2 0 0 0-.153.028.2.2 0 0 0-.086.134l-.592 2.788c-1.24.038-2.358.41-3.17.992-.21-.2-.496-.324-.81-.324a1.163 1.163 0 0 0-.478 2.224q-.03.17-.029.353c0 1.795 2.091 3.256 4.669 3.256s4.668-1.451 4.668-3.256c0-.114-.01-.238-.029-.353.401-.181.688-.592.688-1.069 0-.65-.525-1.165-1.165-1.165"/></svg><span>ModMail</span></a>
+        <a href="https://discord.com/channels/1123120163991060691/1170782600831442985" target="_blank" rel="noopener noreferrer"><svg class="stat-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612"/></svg><span>#support-ticket</span></a>
+      </div>
+
+      <div class="aside-sec">
+        <p class="aside-title">Reference</p>
+        <a href="/coc/"><img class="stat-icon" src="../assets/64x64.png" alt="" width="16" height="16"><span>Code of Conduct</span></a>
+        <a href="https://docs.sapph.xyz/#/moderation" target="_blank" rel="noopener noreferrer"><img class="stat-icon sapph" src="../assets/sapphire.png" alt="" width="16" height="16"><span>Sapphire docs</span></a>
+      </div>
+    </aside>
+  </div>
+
+  <script src="../coc/script.js" defer></script>
+</body>
+</html>

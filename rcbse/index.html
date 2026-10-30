@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>r/CBSE</title>
+  <meta name="description" content="A student-first community for CBSE students to connect, discuss, share resources, and help each other out.">
+  <meta property="og:title" content="r/CBSE">
+  <meta property="og:description" content="The community for CBSE students, on Reddit and Discord.">
+  <meta property="og:image" content="https://rcbse.com/assets/discordbanner.png">
+  <meta property="og:url" content="https://rcbse.com/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="r/CBSE">
+  <meta name="twitter:description" content="The community for CBSE students, on Reddit and Discord.">
+  <meta name="twitter:image" content="https://rcbse.com/assets/discordbanner.png">
+  <link rel="icon" type="image/png" href="https://rcbse.com/assets/64x64.png" sizes="64x64">
+  <link rel="shortcut icon" type="image/png" href="https://rcbse.com/assets/64x64.png">
+  <link rel="apple-touch-icon" href="https://rcbse.com/assets/64x64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('cbse-theme');
+        var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = stored ? stored : (systemDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #1c1c1c;
+      --text: #e6e6e6;
+      --dim: #8a8a8a;
+      --line: #3a3a3a;
+      --accent: #b8b8b8;
+      --body: #c9c9c9;
+    }
+    :root[data-theme="light"] {
+      --bg: #ffffff;
+      --text: #111111;
+      --dim: #555555;
+      --line: #dedede;
+      --accent: #111111;
+      --body: #222222;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 300;
+      font-size: 14.5px;
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px 24px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+    .theme-btn {
+      background: none;
+      border: none;
+      color: var(--dim);
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 4px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .theme-btn:hover {
+      color: var(--text);
+    }
+    .theme-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      fill: none;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    h1 {
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    p {
+      color: var(--body);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+    nav {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: var(--dim);
+      text-underline-offset: 3px;
+      width: fit-content;
+      font-size: 14px;
+    }
+    nav a:hover {
+      text-decoration-color: currentColor;
+    }
+    nav a span {
+      color: var(--dim);
+      font-size: 12px;
+      margin-left: 6px;
+      text-decoration: none;
+      display: inline-block;
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--dim);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+      <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+    </button>
+  </header>
+
+  <main>
+    <h1>r/CBSE</h1>
+    <p>A student-first community for CBSE students to connect, discuss, share resources, and help each other out.</p>
+
+    <nav>
+      <a href="/coc/">Code of Conduct</a>
+      <a href="https://reddit.com/r/CBSE" target="_blank" rel="noopener noreferrer">Reddit</a>
+      <a href="https://discord.gg/zkphtqqSdG" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://x.com/redditCBSE" target="_blank" rel="noopener noreferrer">Twitter<span>@redditCBSE</span></a>
+    </nav>
+  </main>
+
+  <footer>
+    <span>est. 2013</span>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var themeToggle = document.getElementById('themeToggle');
+      var SUN_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>';
+      var MOON_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+
+      function getTheme() {
+        return document.documentElement.getAttribute('data-theme') ||
+          (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      }
+
+      function renderTheme(theme) {
+        if (!themeToggle) return;
+        themeToggle.innerHTML = theme === 'light' ? MOON_ICON : SUN_ICON;
+      }
+
+      renderTheme(getTheme());
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function () {
+          var next = getTheme() === 'light' ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('cbse-theme', next); } catch (e) {}
+          renderTheme(next);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
