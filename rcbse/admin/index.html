@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#a6a6a6">
+  <title>r/CBSE // Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="noticeboard">
+  <link rel="icon" type="image/png" href="https://rcbse.com/assets/64x64.png" sizes="64x64">
+  <link rel="shortcut icon" type="image/png" href="https://rcbse.com/assets/64x64.png">
+  <link rel="apple-touch-icon" href="https://rcbse.com/assets/64x64.png">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('cbse-theme');
+        var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = stored ? stored : (systemDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        if (localStorage.getItem('cbse-sidebar') === 'closed') document.documentElement.classList.add('sidebar-collapsed');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../coc/style.css">
+  <link rel="stylesheet" href="../coc/boxes.css">
+</head>
+<body class="boxed">
+  <header class="nav">
+    <div class="nav-left">
+      <div class="nav-title">
+        <a href="https://reddit.com/r/CBSE">r/CBSE</a> <span>// Admin</span>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <button type="button" class="nav-btn" id="themeToggle" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main class="content admin">
+      <p class="page-title">noticeboard</p>
+
+      <section id="admin-login" hidden>
+        <h2>Log in</h2>
+        <form id="loginForm" class="panel" autocomplete="off">
+          <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+          <p class="admin-actions"><button type="submit" class="admin-btn admin-primary">log in</button></p>
+          <p id="loginMessage" class="admin-note" role="status"></p>
+        </form>
+      </section>
+
+      <section id="admin-pending">
+        <h2>Waiting for an explainer</h2>
+        <div class="panel">
+          <p id="pendingEmpty">nothing new from cbse.gov.in right now.</p>
+          <div id="pendingList" class="admin-list"></div>
+          <p><button type="button" class="admin-btn" id="checkNow">check cbse.gov.in now</button> <span id="checkResult" class="admin-note"></span></p>
+        </div>
+      </section>
+
+      <section id="admin-notices">
+        <h2>Notices</h2>
+        <div class="panel">
+          <p id="noticesEmpty">no notices yet.</p>
+          <div id="noticeList" class="admin-list"></div>
+        </div>
+      </section>
+
+      <section id="admin-form">
+        <h2 id="formTitle">New notice</h2>
+        <form id="noticeForm" class="panel" autocomplete="off">
+          <label>Title <input name="title" maxlength="100" required></label>
+          <label>Date <input name="date" type="date" required></label>
+          <label>CBSE link <input name="cbseUrl" type="url" required></label>
+          <label>What is this <span class="admin-note">markdown</span><textarea name="what" rows="5"></textarea></label>
+          <label>Who it applies to <span class="admin-note">markdown</span><textarea name="who" rows="4"></textarea></label>
+          <label>What to do <span class="admin-note">markdown</span><textarea name="todo" rows="5"></textarea></label>
+
+          <div class="admin-group">
+            <p class="admin-label">Deadlines</p>
+            <div id="deadlineRows"></div>
+            <button type="button" class="admin-btn" id="addDeadline">add deadline</button>
+          </div>
+
+          <div class="admin-group">
+            <p class="admin-label">Other links</p>
+            <div id="linkRows"></div>
+            <button type="button" class="admin-btn" id="addLink">add link</button>
+          </div>
+
+          <label class="admin-check"><input type="checkbox" name="verified"> checked against the circular</label>
+
+          <p class="admin-actions">
+            <button type="button" class="admin-btn" id="saveDraft">save draft</button>
+            <button type="button" class="admin-btn admin-primary" id="publish">publish</button>
+            <button type="button" class="admin-btn" id="newNotice">new notice</button>
+            <button type="button" class="admin-btn admin-danger" id="deleteNotice" hidden>delete</button>
+          </p>
+          <p id="formMessage" class="admin-note" role="status"></p>
+        </form>
+        <p><button type="button" class="admin-btn" id="logout">log out</button></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="../coc/script.js" defer></script>
+  <script src="admin.js" defer></script>
+</body>
+</html>

@@ -883,3 +883,161 @@ body.aside-open .aside {
   border-radius: 0;
   object-fit: contain;
 }
+
+.notice-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.notice-head time {
+  flex: none;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+.notice-body > :first-child {
+  margin-top: 0;
+}
+
+.notice-body > :last-child {
+  margin-bottom: 0;
+}
+
+.notice-body p {
+  margin: 0 0 10px;
+}
+
+.notice-body ul,
+.notice-body ol {
+  margin: 0 0 10px;
+  padding-left: 1.3em;
+}
+
+.notice-foot {
+  font-size: 12px;
+  color: var(--dim);
+}
+
+.notice-status {
+  color: var(--dim);
+}
+
+.aside .aside-sec > a .notice-date {
+  margin-left: auto;
+  flex: none;
+  white-space: nowrap;
+  color: var(--dim);
+}
+
+.admin label {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--dim);
+}
+
+.admin input,
+.admin textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+}
+
+.admin textarea {
+  resize: vertical;
+}
+
+.admin .admin-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin .admin-check input {
+  width: auto;
+}
+
+.admin-group {
+  margin-bottom: 14px;
+}
+
+.admin-label {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: var(--dim);
+}
+
+.admin-row {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr auto;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.admin-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.admin-btn:hover {
+  background: rgba(128, 128, 128, 0.08);
+}
+
+.admin-primary {
+  border-color: var(--accent);
+}
+
+.admin-danger {
+  color: #d66;
+}
+
+.admin-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  margin-bottom: -1px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.admin-item:hover {
+  background: rgba(128, 128, 128, 0.08);
+}
+
+.admin-note {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--dim);
+}
+
+.admin-bad {
+  color: #d66;
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

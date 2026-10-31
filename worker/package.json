@@ -1,0 +1,14 @@
+{
+  "name": "rcbse-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --test-scheduled",
+    "test": "node test/run.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "marked": "^18.1.2",
+    "wrangler": "^4.156.0"
+  }
+}

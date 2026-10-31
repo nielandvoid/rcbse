@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#a6a6a6">
+  <title>r/CBSE // Notices</title>
+  <meta name="description" content="official CBSE notices, explained for students.">
+  <meta property="og:title" content="r/CBSE // Notices">
+  <meta property="og:description" content="official CBSE notices, explained for students.">
+  <meta property="og:image" content="https://rcbse.com/assets/home.png">
+  <meta property="og:url" content="https://rcbse.com/notices/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="r/CBSE // Notices">
+  <meta name="twitter:description" content="official CBSE notices, explained for students.">
+  <meta name="twitter:image" content="https://rcbse.com/assets/home.png">
+  <link rel="icon" type="image/png" href="https://rcbse.com/assets/64x64.png" sizes="64x64">
+  <link rel="shortcut icon" type="image/png" href="https://rcbse.com/assets/64x64.png">
+  <link rel="apple-touch-icon" href="https://rcbse.com/assets/64x64.png">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('cbse-theme');
+        var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = stored ? stored : (systemDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        if (localStorage.getItem('cbse-sidebar') === 'closed') document.documentElement.classList.add('sidebar-collapsed');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../coc/style.css">
+  <link rel="stylesheet" href="../coc/boxes.css">
+</head>
+<body class="boxed">
+  <header class="nav">
+    <div class="nav-left">
+      <button type="button" class="nav-btn" id="sidebarToggle" aria-label="Toggle navigation panel" aria-expanded="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="9" y1="3" x2="9" y2="21"></line>
+        </svg>
+      </button>
+      <div class="nav-title">
+        <a href="https://reddit.com/r/CBSE">r/CBSE</a> <span>// Notices</span>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <button type="button" class="nav-btn" id="asideToggle" aria-label="Toggle reference panel">
+        <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="15" y1="3" x2="15" y2="21"></line>
+        </svg>
+      </button>
+      <button type="button" class="nav-btn" id="themeToggle" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </button>
+      <button type="button" class="nav-link" id="menuLink" aria-expanded="false" aria-controls="sidebar">[menu]</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <nav id="sidenav" aria-label="Notices"></nav>
+    </aside>
+
+    <main class="content">
+      <p class="page-title">Notices</p>
+
+      <section id="notice-list">
+        <div id="noticeMount"><p class="notice-status">loading notices</p></div>
+      </section>
+
+      <footer class="content-foot">
+        r/CBSE Moderators
+        <div class="foot-links">
+          <a href="https://reddit.com/r/CBSE" target="_blank" rel="noopener noreferrer">Reddit</a>
+          <a href="https://discord.gg/zkphtqqSdG" target="_blank" rel="noopener noreferrer">Discord</a>
+          <a href="https://x.com/redditCBSE" target="_blank" rel="noopener noreferrer">Twitter</a>
+          <a href="https://www.reddit.com/message/compose?to=r/CBSE" target="_blank" rel="noopener noreferrer">ModMail</a>
+        </div>
+      </footer>
+    </main>
+
+    <aside class="aside" id="aside">
+      <div class="aside-sec">
+        <p class="aside-title">Community</p>
+        <div class="aside-stats">
+          <a class="stat" href="https://reddit.com/r/CBSE" target="_blank" rel="noopener noreferrer" aria-label="r/CBSE on Reddit">
+            <svg class="stat-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" role="img" aria-label="Subreddit members">
+              <path d="M6.167 8a.83.83 0 0 0-.83.83c0 .459.372.84.83.831a.831.831 0 0 0 0-1.661m1.843 3.647c.315 0 1.403-.038 1.976-.611a.23.23 0 0 0 0-.306.213.213 0 0 0-.306 0c-.353.363-1.126.487-1.67.487-.545 0-1.308-.124-1.671-.487a.213.213 0 0 0-.306 0 .213.213 0 0 0 0 .306c.564.563 1.652.61 1.977.61zm.992-2.807c0 .458.373.83.831.83s.83-.381.83-.83a.831.831 0 0 0-1.66 0z"/>
+              <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.828-1.165c-.315 0-.602.124-.812.325-.801-.573-1.9-.945-3.121-.993l.534-2.501 1.738.372a.83.83 0 1 0 .83-.869.83.83 0 0 0-.744.468l-1.938-.41a.2.2 0 0 0-.153.028.2.2 0 0 0-.086.134l-.592 2.788c-1.24.038-2.358.41-3.17.992-.21-.2-.496-.324-.81-.324a1.163 1.163 0 0 0-.478 2.224q-.03.17-.029.353c0 1.795 2.091 3.256 4.669 3.256s4.668-1.451 4.668-3.256c0-.114-.01-.238-.029-.353.401-.181.688-.592.688-1.069 0-.65-.525-1.165-1.165-1.165"/>
+            </svg>
+            <span class="stat-num" id="redditStat">427k</span>
+          </a>
+          <a class="stat" href="https://discord.gg/zkphtqqSdG" target="_blank" rel="noopener noreferrer" aria-label="r/CBSE on Discord">
+            <svg class="stat-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" role="img" aria-label="Discord members">
+              <path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612"/>
+            </svg>
+            <span class="stat-num" id="discordStat">8.2k</span>
+            <span class="stat-sub" id="discordOnline" hidden></span>
+          </a>
+          <a class="stat" href="https://x.com/redditCBSE" target="_blank" rel="noopener noreferrer" aria-label="@redditCBSE on X">
+            <svg class="stat-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" role="img" aria-label="X followers">
+              <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/>
+            </svg>
+            <span class="stat-num" id="twitterStat">519</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="aside-sec">
+        <p class="aside-title">Support</p>
+        <a href="https://www.reddit.com/message/compose?to=r/CBSE" target="_blank" rel="noopener noreferrer"><svg class="stat-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M6.167 8a.83.83 0 0 0-.83.83c0 .459.372.84.83.831a.831.831 0 0 0 0-1.661m1.843 3.647c.315 0 1.403-.038 1.976-.611a.23.23 0 0 0 0-.306.213.213 0 0 0-.306 0c-.353.363-1.126.487-1.67.487-.545 0-1.308-.124-1.671-.487a.213.213 0 0 0-.306 0 .213.213 0 0 0 0 .306c.564.563 1.652.61 1.977.61zm.992-2.807c0 .458.373.83.831.83s.83-.381.83-.83a.831.831 0 0 0-1.66 0z"/><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.828-1.165c-.315 0-.602.124-.812.325-.801-.573-1.9-.945-3.121-.993l.534-2.501 1.738.372a.83.83 0 1 0 .83-.869.83.83 0 0 0-.744.468l-1.938-.41a.2.2 0 0 0-.153.028.2.2 0 0 0-.086.134l-.592 2.788c-1.24.038-2.358.41-3.17.992-.21-.2-.496-.324-.81-.324a1.163 1.163 0 0 0-.478 2.224q-.03.17-.029.353c0 1.795 2.091 3.256 4.669 3.256s4.668-1.451 4.668-3.256c0-.114-.01-.238-.029-.353.401-.181.688-.592.688-1.069 0-.65-.525-1.165-1.165-1.165"/></svg><span>ModMail</span></a>
+        <a href="https://discord.com/channels/1123120163991060691/1170782600831442985" target="_blank" rel="noopener noreferrer"><svg class="stat-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612"/></svg><span>#support-ticket</span></a>
+      </div>
+
+      <div class="aside-sec" id="recentNotices" hidden>
+        <p class="aside-title">Recent Notices</p>
+      </div>
+
+      <div class="aside-sec">
+        <p class="aside-title">Reference</p>
+        <a href="/coc/"><img class="stat-icon" src="../assets/64x64.png" alt="" width="16" height="16"><span>Code of Conduct</span></a>
+        <a href="https://www.cbse.gov.in" target="_blank" rel="noopener noreferrer"><span>cbse.gov.in</span></a>
+        <a href="https://cbseacademic.nic.in" target="_blank" rel="noopener noreferrer"><span>cbseacademic.nic.in</span></a>
+      </div>
+    </aside>
+  </div>
+
+  <script src="../coc/script.js" defer></script>
+</body>
+</html>

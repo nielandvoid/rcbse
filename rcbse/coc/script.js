@@ -641,4 +641,111 @@ document.addEventListener('DOMContentLoaded', () => {
       })
       .catch(() => {});
   }
+
+  const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
+  function formatDate(iso, withYear) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return '';
+    const day = Number(m[3]);
+    const suffix = day % 100 >= 11 && day % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][day % 10] || 'th';
+    return `${MONTHS[Number(m[2]) - 1]} ${day}${suffix}${withYear ? `, ${m[1]}` : ''}`;
+  }
+
+  const escapeHtml = (s) =>
+    String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  function noticeHtml(n) {
+    const parts = [n.html.what];
+    if (n.html.who) parts.push('<p><strong>Who it applies to</strong></p>', n.html.who);
+    if (n.html.todo) parts.push('<p><strong>What to do</strong></p>', n.html.todo);
+    if (n.deadlines.length) {
+      parts.push(
+        '<p><strong>Deadlines</strong></p><ul>',
+        ...n.deadlines.map((d) => `<li>${escapeHtml(d.label)} / ${escapeHtml(d.date)}</li>`),
+        '</ul>'
+      );
+    }
+    const links = [{ label: 'circular', url: n.cbseUrl }, ...n.links];
+    parts.push(
+      '<p class="notice-links">' +
+        links
+          .map((l) => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>`)
+          .join(' / ') +
+        '</p>',
+      `<p class="notice-foot">verified against the circular / updated ${formatDate(n.updated.slice(0, 10), true)}</p>`
+    );
+    return (
+      `<h3 class="notice-head"><span>${escapeHtml(n.title)}</span>` +
+      `<time datetime="${escapeHtml(n.date)}">${formatDate(n.date, true)}</time></h3>` +
+      `<div class="notice-body">${parts.join('')}</div>`
+    );
+  }
+
+  const noticesReady = fetch('/api/notices')
+    .then((res) => {
+      if (!res.ok) throw new Error();
+      return res.json();
+    })
+    .catch(() => null);
+
+  const noticeMount = document.getElementById('noticeMount');
+  if (noticeMount) {
+    noticesReady.then((list) => {
+      if (!list) {
+        noticeMount.innerHTML =
+          '<p class="notice-status">couldn\'t load notices right now, check <a href="https://www.cbse.gov.in" target="_blank" rel="noopener noreferrer">cbse.gov.in</a></p>';
+        return;
+      }
+      if (!list.length) {
+        noticeMount.innerHTML = '<p class="notice-status">no notices yet</p>';
+        return;
+      }
+      noticeMount.replaceChildren();
+      list.forEach((n) => {
+        const article = document.createElement('article');
+        article.id = n.id;
+        article.innerHTML = noticeHtml(n);
+        noticeMount.appendChild(article);
+      });
+      const nav = document.getElementById('sidenav');
+      if (nav) {
+        nav.replaceChildren(
+          ...list.map((n) => {
+            const a = document.createElement('a');
+            a.className = 'nav-link';
+            a.href = `#${n.id}`;
+            a.textContent = n.title;
+            return a;
+          })
+        );
+      }
+      jumpToHash();
+    });
+  }
+
+  const recentNotices = document.getElementById('recentNotices');
+  if (recentNotices) {
+    noticesReady.then((list) => {
+      if (!list || !list.length) return;
+      list.slice(0, 3).forEach((n) => {
+        const a = document.createElement('a');
+        a.href = `/notices/#${n.id}`;
+        const title = document.createElement('span');
+        title.textContent = n.title;
+        const date = document.createElement('span');
+        date.className = 'notice-date';
+        date.textContent = formatDate(n.date, false);
+        a.append(title, date);
+        recentNotices.appendChild(a);
+      });
+      const all = document.createElement('a');
+      all.href = '/notices/';
+      const label = document.createElement('span');
+      label.textContent = 'all notices';
+      all.appendChild(label);
+      recentNotices.appendChild(all);
+      recentNotices.hidden = false;
+    });
+  }
 });

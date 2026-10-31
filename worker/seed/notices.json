@@ -1,0 +1,39 @@
+[
+  {
+    "id": "private-candidate-forms-2027",
+    "title": "Private Candidate Forms / 2027",
+    "date": "2026-10-07",
+    "cbseUrl": "https://www.cbse.gov.in/cbsenew/private/pvt.html",
+    "what": "CBSE Private Candidate forms for X & XII Boards, 2027 are out. The circulars were issued on October 7th.",
+    "who": "",
+    "todo": "",
+    "deadlines": [
+      {
+        "label": "deadline",
+        "date": "oct 23rd, 2026"
+      },
+      {
+        "label": "w/ late fee",
+        "date": "oct 24th to 30th, 2026"
+      }
+    ],
+    "links": [
+      {
+        "label": "explainer",
+        "url": "https://discord.com/channels/1123120163991060691/1123127638882537543/1558107435187839077"
+      },
+      {
+        "label": "application form",
+        "url": "https://www.cbse.gov.in/cbsenew/private/pvt.html"
+      }
+    ],
+    "verified": true,
+    "status": "published",
+    "updated": "2026-10-31T09:12:53.733Z",
+    "html": {
+      "what": "<p>CBSE Private Candidate forms for X &amp; XII Boards, 2027 are out. The circulars were issued on October 7th.</p>",
+      "who": "",
+      "todo": ""
+    }
+  }
+]
