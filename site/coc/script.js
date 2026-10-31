@@ -775,6 +775,10 @@ document.addEventListener('DOMContentLoaded', () => {
         a.textContent = n.title;
         recentNotices.appendChild(a);
       });
+      const board = document.createElement('a');
+      board.href = '/notices/';
+      board.textContent = 'Noticeboard';
+      recentNotices.appendChild(board);
       recentNotices.hidden = false;
     });
   }

@@ -6,7 +6,7 @@ import { buildNotice, publicView, byNewest } from './notices.js';
 const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), {
     status,
-    headers: { 'Content-Type': 'application/json; charset=utf-8', ...headers },
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow', ...headers },
   });
 
 const read = async (env, key, fallback) => (await env.NOTICES.get(key, 'json')) ?? fallback;
