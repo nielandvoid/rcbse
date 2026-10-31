@@ -13,13 +13,13 @@ body.boxed .content .page-title {
   margin: 0;
   font-size: 18px;
   line-height: 1.35;
-  font-weight: 600;
+  font-weight: 450;
   letter-spacing: -0.01em;
   color: var(--text);
 }
 
 body.boxed #overview h2 {
-  margin-top: 20px;
+  margin-top: 14px;
 }
 
 body.boxed .content h2 {
@@ -28,7 +28,7 @@ body.boxed .content h2 {
   padding-left: 48px;
   padding-right: 48px;
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 450;
   letter-spacing: -0.01em;
 }
 

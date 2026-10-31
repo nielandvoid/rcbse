@@ -5,12 +5,13 @@
   "workers_dev": true,
   "preview_urls": false,
   "assets": {
-    "directory": "../rcbse",
+    "directory": "../site",
     "run_worker_first": ["/api/*"]
   },
   "kv_namespaces": [{ "binding": "NOTICES", "id": "30e697e162e0497d86a04fd9c533b2e9" }],
   "triggers": { "crons": [] },
   "vars": {
-    "SITE_ORIGIN": "https://rcbse.com"
+    "SITE_ORIGIN": "https://rcbse.com",
+    "ANNOUNCE_ROLE_ID": "1566055435050418206"
   }
 }

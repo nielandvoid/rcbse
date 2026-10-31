@@ -10,18 +10,14 @@
     "deadlines": [
       {
         "label": "deadline",
-        "date": "oct 23rd, 2026"
+        "date": "23/10/2026"
       },
       {
         "label": "w/ late fee",
-        "date": "oct 24th to 30th, 2026"
+        "date": "24/10/2026 to 30/10/2026"
       }
     ],
     "links": [
-      {
-        "label": "explainer",
-        "url": "https://discord.com/channels/1123120163991060691/1123127638882537543/1558107435187839077"
-      },
       {
         "label": "application form",
         "url": "https://www.cbse.gov.in/cbsenew/private/pvt.html"
@@ -34,6 +30,8 @@
       "what": "<p>CBSE Private Candidate forms for X &amp; XII Boards, 2027 are out. The circulars were issued on October 7th.</p>",
       "who": "",
       "todo": ""
-    }
+    },
+    "type": "notice",
+    "source": "https://cbse.gov.in/"
   }
 ]

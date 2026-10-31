@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { parseLatest } from '../src/scrape.js';
 import { renderMarkdown } from '../src/markdown.js';
-import { buildNotice } from '../src/notices.js';
+import { buildNotice, publicView, typeLabel } from '../src/notices.js';
 import { makeSession, verifySession } from '../src/auth.js';
+import { prettyDate, publishedMessage, announcementText, announcementMessages, splitMessage, isRoleId } from '../src/alert.js';
 
 let failed = 0;
 const check = (name, ok, detail = '') => {
@@ -33,9 +34,39 @@ const base = { title: 'Test', date: '2026-10-30', cbseUrl: 'https://www.cbse.gov
 check('valid notice builds', !!buildNotice(base, []).notice);
 check('publish needs verified', !!buildNotice({ ...base, verified: false }, []).error);
 check('bad date rejected', !!buildNotice({ ...base, date: '30/10/2026' }, []).error);
+check('impossible date rejected', !!buildNotice({ ...base, date: '2026-02-30' }, []).error);
 check('bad link rejected', !!buildNotice({ ...base, cbseUrl: 'javascript:1' }, []).error);
 check('slug collisions get suffix', buildNotice(base, [{ id: 'test' }]).notice.id === 'test-2');
 check('bad extra link rejected', !!buildNotice({ ...base, links: [{ label: 'x', url: 'nope' }] }, []).error);
+
+check('type defaults to notice', buildNotice(base, []).notice.type === 'notice');
+check('type labels', typeLabel('announcement') === '[ANN.]' && typeLabel('notice') === '[NOTICE]' && typeLabel('update') === '[UPDATE]' && typeLabel('misc') === '[MISC.]');
+check('unknown type rejected', !!buildNotice({ ...base, type: 'bogus' }, []).error);
+check('public view carries the label', publicView(buildNotice({ ...base, type: 'update' }, []).notice).label === '[UPDATE]');
+check('public view carries the raw markdown for copying', publicView(buildNotice({ ...base, what: '**a**' }, []).notice).what === '**a**');
+check('public view hides internal fields', !('verified' in publicView(buildNotice(base, []).notice)) && !('status' in publicView(buildNotice(base, []).notice)));
+check('pretty date', prettyDate('2026-10-07') === '07/10/2026' && prettyDate('') === 'no date');
+const msg = publishedMessage({ id: 'x-1', type: 'announcement', title: 'T', date: '2026-10-07' }, 'new entry published', 'https://rcbse.com');
+check('published message layout', msg === ['new entry published', 'title: [ANN.] T', 'date: 07/10/2026', 'notice: <https://rcbse.com/notices/#x-1>', 'edit: <https://rcbse.com/admin/?edit=x-1>'].join('\n'), msg);
+
+const sample = buildNotice({ ...base, type: 'announcement', title: 'e-Integrity Pledge', what: 'Intro **bold**.', who: 'Anyone.', todo: '1. One\n2. Two', deadlines: [{ label: 'deadline', date: '23/10/2026' }], links: [{ label: 'explainer', url: 'https://discord.com/x' }] }, []).notice;
+const text = announcementText(sample);
+check('announcement layout', text === ['[ANN.] e-Integrity Pledge', '', 'Intro **bold**.', '', 'Applicable to:', '> Anyone.', '', 'What to do:', '> 1. One', '> 2. Two', '', 'Deadlines:', '> deadline / 23/10/2026', '', 'Link to the official notice:', '> <https://www.cbse.gov.in/x.pdf>', '', 'Explainer:', '> <https://discord.com/x>', 'source: <https://cbse.gov.in/>'].join('\n'), text);
+check('source defaults to cbse.gov.in', buildNotice(base, []).notice.source === 'https://cbse.gov.in/');
+check('custom source is kept', buildNotice({ ...base, source: 'https://cbseacademic.nic.in/' }, []).notice.source === 'https://cbseacademic.nic.in/');
+check('bad source rejected', !!buildNotice({ ...base, source: 'nope' }, []).error);
+check('public view carries the source', publicView(buildNotice(base, []).notice).source === 'https://cbse.gov.in/');
+check('role id check', isRoleId('1123120163991060691') && !isRoleId('') && !isRoleId('abc') && !isRoleId('<@&123>'));
+check('ping sits after the title', announcementMessages(sample, '1123120163991060691', true)[0].startsWith('[ANN.] e-Integrity Pledge | <@&1123120163991060691>\n\nIntro'));
+check('copy text has no ping', !announcementText(sample).includes('<@&'));
+check('no ping without a role id', announcementMessages(sample, '', true)[0].startsWith('[ANN.]'));
+check('no ping when switched off', announcementMessages(sample, '1123120163991060691', false)[0].startsWith('[ANN.]'));
+const longText = Array.from({ length: 12 }, (_, i) => `paragraph ${i} ` + 'x'.repeat(300)).join('\n\n');
+const pieces = splitMessage(longText);
+check('long text splits under the limit', pieces.length > 1 && pieces.every((m) => m.length <= 1900), pieces.map((m) => m.length).join(','));
+check('split keeps all text', pieces.join('\n\n') === longText);
+const huge = 'y'.repeat(5000);
+check('one huge block is chopped', splitMessage(huge).every((m) => m.length <= 1900) && splitMessage(huge).join('') === huge);
 
 const pw = 'a-long-test-password-123';
 const req = (cookie) => new Request('https://rcbse.com/api/admin/state', { headers: cookie ? { Cookie: `rcbse_admin=${cookie}` } : {} });

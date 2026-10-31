@@ -4,6 +4,17 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const MARKDOWN_FIELDS = ['what', 'who', 'todo'];
 
+export const TYPES = {
+  announcement: '[ANN.]',
+  notice: '[NOTICE]',
+  update: '[UPDATE]',
+  misc: '[MISC.]',
+};
+
+export const DEFAULT_SOURCE = 'https://cbse.gov.in/';
+
+export const typeLabel = (type) => TYPES[type] || TYPES.notice;
+
 const isHttp = (value) => {
   try {
     const url = new URL(value);
@@ -11,6 +22,13 @@ const isHttp = (value) => {
   } catch (e) {
     return false;
   }
+};
+
+const isRealDate = (value) => {
+  if (!ISO_DATE.test(value)) return false;
+  const [y, m, d] = value.split('-').map(Number);
+  const date = new Date(Date.UTC(y, m - 1, d));
+  return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d;
 };
 
 const text = (value, max) => String(value == null ? '' : value).trim().slice(0, max);
@@ -25,8 +43,14 @@ export const slugify = (title) =>
 export function buildNotice(input, existing) {
   const title = text(input.title, 100);
   if (!title) return { error: 'title is required' };
-  if (!ISO_DATE.test(String(input.date || ''))) return { error: 'date must look like 2026-10-30' };
+  if (!isRealDate(String(input.date || ''))) return { error: 'the date must look like dd/mm/yyyy' };
   if (!isHttp(input.cbseUrl)) return { error: 'the CBSE link must be an http or https address' };
+
+  const source = text(input.source, 500) || DEFAULT_SOURCE;
+  if (!isHttp(source)) return { error: 'the source must be an http or https address' };
+
+  const type = input.type == null || input.type === '' ? 'notice' : input.type;
+  if (!Object.prototype.hasOwnProperty.call(TYPES, type)) return { error: 'pick a type from the list' };
 
   const status = input.status === 'published' ? 'published' : 'draft';
   const fields = {};
@@ -37,7 +61,7 @@ export function buildNotice(input, existing) {
   }
   if (status === 'published' && !fields.what) return { error: 'a published notice needs a "what is this" summary' };
   if (status === 'published' && input.verified !== true) {
-    return { error: 'tick "checked against the circular" before publishing' };
+    return { error: 'tick "checked against the official source" before publishing' };
   }
 
   const deadlines = (Array.isArray(input.deadlines) ? input.deadlines : [])
@@ -65,9 +89,11 @@ export function buildNotice(input, existing) {
   return {
     notice: {
       id,
+      type,
       title,
       date: input.date,
       cbseUrl: input.cbseUrl,
+      source,
       ...fields,
       deadlines,
       links,
@@ -79,11 +105,17 @@ export function buildNotice(input, existing) {
   };
 }
 
-export const publicView = ({ id, title, date, cbseUrl, deadlines, links, updated, html }) => ({
+export const publicView = ({ id, type, title, date, cbseUrl, source, what, who, todo, deadlines, links, updated, html }) => ({
   id,
+  type: type || 'notice',
+  label: typeLabel(type),
   title,
   date,
   cbseUrl,
+  source: source || DEFAULT_SOURCE,
+  what,
+  who: who || '',
+  todo: todo || '',
   deadlines,
   links,
   updated,

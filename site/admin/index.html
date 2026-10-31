@@ -23,7 +23,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../coc/style.css">
   <link rel="stylesheet" href="../coc/boxes.css">
 </head>
@@ -49,6 +49,8 @@
     <main class="content admin">
       <p class="page-title">noticeboard</p>
 
+      <p id="adminLoading" class="admin-note">loading</p>
+
       <section id="admin-login" hidden>
         <h2>Log in</h2>
         <form id="loginForm" class="panel" autocomplete="off">
@@ -58,16 +60,7 @@
         </form>
       </section>
 
-      <section id="admin-pending">
-        <h2>Waiting for an explainer</h2>
-        <div class="panel">
-          <p id="pendingEmpty">nothing new from cbse.gov.in right now.</p>
-          <div id="pendingList" class="admin-list"></div>
-          <p><button type="button" class="admin-btn" id="checkNow">check cbse.gov.in now</button> <span id="checkResult" class="admin-note"></span></p>
-        </div>
-      </section>
-
-      <section id="admin-notices">
+      <section id="admin-notices" hidden>
         <h2>Notices</h2>
         <div class="panel">
           <p id="noticesEmpty">no notices yet.</p>
@@ -75,15 +68,24 @@
         </div>
       </section>
 
-      <section id="admin-form">
+      <section id="admin-form" hidden>
         <h2 id="formTitle">New notice</h2>
         <form id="noticeForm" class="panel" autocomplete="off">
+          <label>Type
+            <select name="type">
+              <option value="announcement">announcement [ANN.]</option>
+              <option value="notice" selected>notice [NOTICE]</option>
+              <option value="update">update [UPDATE]</option>
+              <option value="misc">miscellaneous [MISC.]</option>
+            </select>
+          </label>
           <label>Title <input name="title" maxlength="100" required></label>
-          <label>Date <input name="date" type="date" required></label>
+          <label>Date <input name="date" inputmode="numeric" placeholder="dd/mm/yyyy" pattern="\d{2}/\d{2}/\d{4}" maxlength="10" required></label>
           <label>CBSE link <input name="cbseUrl" type="url" required></label>
-          <label>What is this <span class="admin-note">markdown</span><textarea name="what" rows="5"></textarea></label>
-          <label>Who it applies to <span class="admin-note">markdown</span><textarea name="who" rows="4"></textarea></label>
-          <label>What to do <span class="admin-note">markdown</span><textarea name="todo" rows="5"></textarea></label>
+          <label>Source <input name="source" type="url" value="https://cbse.gov.in/"></label>
+          <label>What is this <span class="admin-field"><textarea name="what" rows="5"></textarea><span class="md-tag" aria-hidden="true">md</span></span></label>
+          <label>Who it applies to <span class="admin-field"><textarea name="who" rows="4"></textarea><span class="md-tag" aria-hidden="true">md</span></span></label>
+          <label>What to do <span class="admin-field"><textarea name="todo" rows="5"></textarea><span class="md-tag" aria-hidden="true">md</span></span></label>
 
           <div class="admin-group">
             <p class="admin-label">Deadlines</p>
@@ -97,13 +99,17 @@
             <button type="button" class="admin-btn" id="addLink">add link</button>
           </div>
 
-          <label class="admin-check"><input type="checkbox" name="verified"> checked against the circular</label>
+          <label class="admin-check"><input type="checkbox" name="verified"> checked against the official source</label>
 
           <p class="admin-actions">
             <button type="button" class="admin-btn" id="saveDraft">save draft</button>
             <button type="button" class="admin-btn admin-primary" id="publish">publish</button>
             <button type="button" class="admin-btn" id="newNotice">new notice</button>
             <button type="button" class="admin-btn admin-danger" id="deleteNotice" hidden>delete</button>
+          </p>
+          <p class="admin-actions" id="announceRow" hidden>
+            <button type="button" class="admin-btn" id="announce">post to r/CBSE Discord</button>
+            <label class="admin-check"><input type="checkbox" id="pingRole" checked> ping the role</label>
           </p>
           <p id="formMessage" class="admin-note" role="status"></p>
         </form>

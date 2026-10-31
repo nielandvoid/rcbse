@@ -1,6 +1,6 @@
 import { fetchLatest } from './scrape.js';
 import { verifySession, login, logout } from './auth.js';
-import { discord, newEntryMessage } from './alert.js';
+import { discord, newEntryMessage, publishedMessage, announcementMessages, isRoleId } from './alert.js';
 import { buildNotice, publicView, byNewest } from './notices.js';
 
 const json = (data, status = 200, headers = {}) =>
@@ -84,11 +84,50 @@ async function admin(request, env, url) {
     } catch (e) {
       return json({ error: 'that was not valid json' }, 400);
     }
+    const previous = notices.find((n) => n.id === body.id);
     const others = notices.filter((n) => n.id !== body.id);
     const { notice, error } = buildNotice(body, others);
     if (error) return json({ error }, 400);
+    if (previous && previous.announcedAt) notice.announcedAt = previous.announcedAt;
     await write(env, 'notices', [notice, ...others]);
-    return json({ notice });
+
+    let alert = 'none';
+    if (notice.status === 'published') {
+      const kind = previous && previous.status === 'published' ? 'entry updated' : 'new entry published';
+      alert = env.DISCORD_WEBHOOK ? ((await discord(env, publishedMessage(notice, kind, env.SITE_ORIGIN))) ? 'sent' : 'failed') : 'skipped';
+    }
+    return json({ notice, alert });
+  }
+
+  if (route === 'POST /api/admin/announce') {
+    let body;
+    try {
+      body = await request.json();
+    } catch (e) {
+      return json({ error: 'that was not valid json' }, 400);
+    }
+    const target = notices.find((n) => n.id === body.id);
+    if (!target || target.status !== 'published') return json({ error: 'publish the notice first' }, 400);
+    if (!env.DISCORD_PUBLIC_WEBHOOK) return json({ error: 'the r/CBSE Discord webhook is not set up yet' }, 503);
+    if (target.announcedAt && body.again !== true) {
+      return json({ error: 'already posted', announcedAt: target.announcedAt }, 409);
+    }
+
+    const ping = body.ping === true && isRoleId(env.ANNOUNCE_ROLE_ID);
+    const messages = announcementMessages(target, env.ANNOUNCE_ROLE_ID, ping);
+    for (let i = 0; i < messages.length; i++) {
+      const ok = await discord(env, messages[i], {
+        webhook: env.DISCORD_PUBLIC_WEBHOOK,
+        username: 'r/CBSE',
+        avatar: `${env.SITE_ORIGIN}/assets/64x64.png`,
+        roles: ping ? [env.ANNOUNCE_ROLE_ID] : undefined,
+      });
+      if (!ok) return json({ error: `discord rejected message ${i + 1} of ${messages.length}` }, 502);
+    }
+
+    target.announcedAt = new Date().toISOString();
+    await write(env, 'notices', notices);
+    return json({ ok: true, messages: messages.length, pinged: ping, announcedAt: target.announcedAt });
   }
 
   if (route === 'DELETE /api/admin/notice') {
@@ -96,8 +135,6 @@ async function admin(request, env, url) {
     await write(env, 'notices', notices.filter((n) => n.id !== id));
     return json({ ok: true });
   }
-
-  if (route === 'POST /api/admin/check') return json(await checkCbse(env));
 
   return json({ error: 'not found' }, 404);
 }

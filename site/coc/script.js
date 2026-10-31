@@ -342,7 +342,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('.content section[id], .content article[id]').forEach((el) => {
     const heading = el.querySelector('h2, h3');
-    if (!heading) return;
+    if (!heading || el.closest('.admin')) return;
     const a = document.createElement('a');
     a.className = 'anchor';
     a.href = `#${el.id}`;
@@ -642,43 +642,71 @@ document.addEventListener('DOMContentLoaded', () => {
       .catch(() => {});
   }
 
-  const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
-
-  function formatDate(iso, withYear) {
+  function formatDate(iso) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
-    if (!m) return '';
-    const day = Number(m[3]);
-    const suffix = day % 100 >= 11 && day % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][day % 10] || 'th';
-    return `${MONTHS[Number(m[2]) - 1]} ${day}${suffix}${withYear ? `, ${m[1]}` : ''}`;
+    return m ? `${m[3]}/${m[2]}/${m[1]}` : '';
   }
 
   const escapeHtml = (s) =>
     String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+  const INFO_ICON =
+    '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.2v4"/><path d="M8 4.7v.1"/></svg>';
+
+  const capitalise = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+
+  function discordText(n) {
+    const quote = (text) =>
+      text
+        .split('\n')
+        .map((line) => `> ${line}`.trimEnd())
+        .join('\n');
+    const parts = [`${n.label} ${n.title}`, '', n.what.trim()];
+    if (n.who) parts.push('', 'Applicable to:', quote(n.who.trim()));
+    if (n.todo) parts.push('', 'What to do:', quote(n.todo.trim()));
+    if (n.deadlines.length) {
+      parts.push('', 'Deadlines:', quote(n.deadlines.map((d) => `${d.label} / ${d.date}`).join('\n')));
+    }
+    parts.push('', 'Link to the official notice:', quote(`<${n.cbseUrl}>`));
+    n.links.forEach((l) => parts.push('', `${capitalise(l.label)}:`, quote(`<${l.url}>`)));
+    parts.push(`source: <${n.source}>`);
+    return parts.join('\n');
+  }
+
   function noticeHtml(n) {
+    const group = (label, body) =>
+      `<div class="notice-group"><p class="notice-label">${label}</p><blockquote class="notice-quote">${body}</blockquote></div>`;
+    const link = (url) =>
+      `<p class="notice-line"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(url)}</a></p>`;
+
     const parts = [n.html.what];
-    if (n.html.who) parts.push('<p><strong>Who it applies to</strong></p>', n.html.who);
-    if (n.html.todo) parts.push('<p><strong>What to do</strong></p>', n.html.todo);
+    if (n.html.who) parts.push(group('Applicable to:', n.html.who));
+    if (n.html.todo) parts.push(group('What to do:', n.html.todo));
     if (n.deadlines.length) {
       parts.push(
-        '<p><strong>Deadlines</strong></p><ul>',
-        ...n.deadlines.map((d) => `<li>${escapeHtml(d.label)} / ${escapeHtml(d.date)}</li>`),
-        '</ul>'
+        group(
+          'Deadlines:',
+          '<dl class="notice-deadlines">' +
+            n.deadlines.map((d) => `<dt>${escapeHtml(d.label)}</dt><dd>${escapeHtml(d.date)}</dd>`).join('') +
+            '</dl>'
+        )
       );
     }
-    const links = [{ label: 'circular', url: n.cbseUrl }, ...n.links];
-    parts.push(
-      '<p class="notice-links">' +
-        links
-          .map((l) => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>`)
-          .join(' / ') +
-        '</p>',
-      `<p class="notice-foot">verified against the circular / updated ${formatDate(n.updated.slice(0, 10), true)}</p>`
-    );
+    parts.push(group('Link to the official notice:', link(n.cbseUrl)));
+    n.links.forEach((l) => parts.push(group(`${escapeHtml(capitalise(l.label))}:`, link(l.url))));
+    parts.push(`<p class="notice-source">source: <a href="${escapeHtml(n.source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(n.source)}</a></p>`);
+
     return (
-      `<h3 class="notice-head"><span>${escapeHtml(n.title)}</span>` +
-      `<time datetime="${escapeHtml(n.date)}">${formatDate(n.date, true)}</time></h3>` +
-      `<div class="notice-body">${parts.join('')}</div>`
+      `<h3 class="notice-head"><span><span class="notice-type">${escapeHtml(n.label)}</span> ${escapeHtml(n.title)}</span>` +
+      `<time datetime="${escapeHtml(n.date)}">${formatDate(n.date)}</time></h3>` +
+      `<div class="notice-body">${parts.join('')}</div>` +
+      '<div class="notice-foot">' +
+      `<button type="button" class="notice-copy" aria-label="Copy as a Discord post" title="Copy as a Discord post">${COPY_ICON}</button>` +
+      `<time class="foot-date" datetime="${escapeHtml(n.updated.slice(0, 10))}">${formatDate(n.updated.slice(0, 10))}</time>` +
+      '<span class="verified" tabindex="0" role="img" aria-label="Verified against official sources" data-tip="verified against official sources.">' +
+      INFO_ICON +
+      '</span>' +
+      '</div>'
     );
   }
 
@@ -706,6 +734,19 @@ document.addEventListener('DOMContentLoaded', () => {
         const article = document.createElement('article');
         article.id = n.id;
         article.innerHTML = noticeHtml(n);
+        const copy = article.querySelector('.notice-copy');
+        copy.addEventListener('click', () => {
+          if (!navigator.clipboard) return;
+          navigator.clipboard
+            .writeText(discordText(n))
+            .then(() => {
+              copy.innerHTML = CHECK_ICON;
+              setTimeout(() => {
+                copy.innerHTML = COPY_ICON;
+              }, 1100);
+            })
+            .catch(() => {});
+        });
         noticeMount.appendChild(article);
       });
       const nav = document.getElementById('sidenav');
@@ -731,20 +772,9 @@ document.addEventListener('DOMContentLoaded', () => {
       list.slice(0, 3).forEach((n) => {
         const a = document.createElement('a');
         a.href = `/notices/#${n.id}`;
-        const title = document.createElement('span');
-        title.textContent = n.title;
-        const date = document.createElement('span');
-        date.className = 'notice-date';
-        date.textContent = formatDate(n.date, false);
-        a.append(title, date);
+        a.textContent = n.title;
         recentNotices.appendChild(a);
       });
-      const all = document.createElement('a');
-      all.href = '/notices/';
-      const label = document.createElement('span');
-      label.textContent = 'all notices';
-      all.appendChild(label);
-      recentNotices.appendChild(all);
       recentNotices.hidden = false;
     });
   }

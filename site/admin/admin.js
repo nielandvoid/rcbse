@@ -1,9 +1,85 @@
 (function () {
   const $ = (selector) => document.querySelector(selector);
+  const toIso = (dmy) => {
+    const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(dmy.trim());
+    return m ? `${m[3]}-${m[2]}-${m[1]}` : dmy;
+  };
+  const fromIso = (iso) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    return m ? `${m[3]}/${m[2]}/${m[1]}` : iso || '';
+  };
   const form = $('#noticeForm');
   const message = $('#formMessage');
-  let state = { pending: [], notices: [] };
+  function themedSelect(select) {
+    const wrap = document.createElement('div');
+    wrap.className = 'cselect';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'cselect-button';
+    button.setAttribute('aria-haspopup', 'listbox');
+    const menu = document.createElement('ul');
+    menu.className = 'cselect-menu';
+    menu.setAttribute('role', 'listbox');
+    menu.hidden = true;
+
+    select.classList.add('cselect-native');
+    select.tabIndex = -1;
+    select.setAttribute('aria-hidden', 'true');
+    select.after(wrap);
+    wrap.append(button, menu);
+
+    const close = () => {
+      menu.hidden = true;
+      button.setAttribute('aria-expanded', 'false');
+    };
+    const sync = () => {
+      button.textContent = select.options[select.selectedIndex].textContent;
+      Array.from(menu.children).forEach((li, i) => li.setAttribute('aria-selected', String(i === select.selectedIndex)));
+    };
+    const choose = (i) => {
+      select.selectedIndex = Math.max(0, Math.min(select.options.length - 1, i));
+      sync();
+    };
+
+    Array.from(select.options).forEach((option, i) => {
+      const li = document.createElement('li');
+      li.setAttribute('role', 'option');
+      li.textContent = option.textContent;
+      li.addEventListener('click', () => {
+        choose(i);
+        close();
+        button.focus();
+      });
+      menu.appendChild(li);
+    });
+
+    button.addEventListener('click', () => {
+      menu.hidden = !menu.hidden;
+      button.setAttribute('aria-expanded', String(!menu.hidden));
+    });
+    button.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        choose(select.selectedIndex + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        choose(select.selectedIndex - 1);
+      } else if (e.key === 'Escape') {
+        close();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) close();
+    });
+
+    sync();
+    return sync;
+  }
+
+  let state = { notices: [] };
   let editingId = null;
+  let current = null;
+  const syncType = themedSelect(form.type);
 
   async function api(path, options) {
     const res = await fetch(path, {
@@ -33,7 +109,7 @@
     a.placeholder = 'label';
     a.maxLength = kind === 'deadline' ? 40 : 30;
     a.value = first || '';
-    b.placeholder = kind === 'deadline' ? 'oct 23rd, 2026' : 'https://';
+    b.placeholder = kind === 'deadline' ? '23/10/2026' : 'https://';
     b.maxLength = kind === 'deadline' ? 40 : 500;
     b.value = second || '';
     const remove = document.createElement('button');
@@ -54,9 +130,12 @@
   function fill(notice) {
     editingId = notice && notice.id ? notice.id : null;
     const n = notice || {};
+    form.type.value = n.type || 'notice';
+    syncType();
     form.title.value = n.title || '';
-    form.date.value = n.date || '';
+    form.date.value = fromIso(n.date);
     form.cbseUrl.value = n.cbseUrl || '';
+    form.source.value = n.source || 'https://cbse.gov.in/';
     form.what.value = n.what || '';
     form.who.value = n.who || '';
     form.todo.value = n.todo || '';
@@ -67,15 +146,19 @@
     (n.links || []).forEach((l) => addRow($('#linkRows'), 'link', l.label, l.url));
     $('#formTitle').textContent = editingId ? 'Edit notice' : 'New notice';
     $('#deleteNotice').hidden = !editingId;
-    say('');
+    current = n && n.id ? n : null;
+    $('#announceRow').hidden = !(current && current.status === 'published');
+    say(current && current.announcedAt ? `posted to Discord on ${fromIso(current.announcedAt.slice(0, 10))}` : '');
   }
 
   function collect(status) {
     return {
       id: editingId || undefined,
+      type: form.type.value,
       title: form.title.value,
-      date: form.date.value,
+      date: toIso(form.date.value),
       cbseUrl: form.cbseUrl.value,
+      source: form.source.value,
       what: form.what.value,
       who: form.who.value,
       todo: form.todo.value,
@@ -101,27 +184,18 @@
   }
 
   function render() {
-    const pending = $('#pendingList');
     const notices = $('#noticeList');
-    pending.replaceChildren();
     notices.replaceChildren();
-    $('#pendingEmpty').hidden = state.pending.length > 0;
     $('#noticesEmpty').hidden = state.notices.length > 0;
-    state.pending.forEach((entry) =>
-      listItem(pending, entry.title, entry.date, () => {
-        fill({ title: entry.title, date: entry.date, cbseUrl: entry.url });
-        form.scrollIntoView();
-      })
-    );
     state.notices.forEach((notice) =>
-      listItem(notices, notice.title, `${notice.status} / ${notice.date}`, () => {
+      listItem(notices, notice.title, `${notice.status} / ${fromIso(notice.date)}`, () => {
         fill(notice);
         form.scrollIntoView();
       })
     );
   }
 
-  const app = ['#admin-pending', '#admin-notices', '#admin-form'];
+  const app = ['#admin-notices', '#admin-form'];
 
   function showLogin(visible) {
     $('#admin-login').hidden = !visible;
@@ -135,26 +209,33 @@
       state = await api('/api/admin/state');
     } catch (e) {
       if (e.status === 403) {
+        $('#adminLoading').hidden = true;
         showLogin(true);
         return;
       }
+      $('#adminLoading').textContent = e.message;
       throw e;
     }
+    $('#adminLoading').hidden = true;
     showLogin(false);
     render();
-    const wanted = new URLSearchParams(location.search).get('new');
-    const entry = wanted && state.pending.find((p) => p.url === wanted);
-    if (entry) fill({ title: entry.title, date: entry.date, cbseUrl: entry.url });
+    const params = new URLSearchParams(location.search);
+    const editing = params.get('edit');
+    const existing = editing && state.notices.find((n) => n.id === editing);
+    if (existing) fill(existing);
   }
 
   async function save(status) {
     say('saving');
     try {
-      const { notice } = await api('/api/admin/notice', { method: 'POST', body: JSON.stringify(collect(status)) });
+      const { notice, alert } = await api('/api/admin/notice', { method: 'POST', body: JSON.stringify(collect(status)) });
       editingId = notice.id;
       await load();
       fill(notice);
-      say(status === 'published' ? 'published' : 'saved as draft');
+      if (status !== 'published') say('saved as draft');
+      else if (alert === 'failed') say('published, but the discord post failed', true);
+      else if (alert === 'sent') say('published and posted to discord');
+      else say('published');
     } catch (e) {
       say(e.message, true);
     }
@@ -165,6 +246,23 @@
   $('#saveDraft').addEventListener('click', () => save('draft'));
   $('#publish').addEventListener('click', () => save('published'));
   $('#newNotice').addEventListener('click', () => fill(null));
+  $('#announce').addEventListener('click', async () => {
+    if (!editingId) return;
+    const ping = $('#pingRole').checked;
+    const again = !!(current && current.announcedAt);
+    const question = `${again ? 'this was already posted. post it again' : 'post this to the r/CBSE Discord'}${ping ? ', with the role ping' : ''}?`;
+    if (!confirm(question)) return;
+    say('posting');
+    try {
+      const result = await api('/api/admin/announce', { method: 'POST', body: JSON.stringify({ id: editingId, ping, again }) });
+      await load();
+      const fresh = state.notices.find((n) => n.id === editingId);
+      if (fresh) fill(fresh);
+      say(`posted to Discord (${result.messages} message${result.messages > 1 ? 's' : ''}${result.pinged ? ', role pinged' : ''})`);
+    } catch (e) {
+      say(e.message, true);
+    }
+  });
   $('#deleteNotice').addEventListener('click', async () => {
     if (!editingId || !confirm('delete this notice?')) return;
     try {
@@ -174,16 +272,6 @@
       say('deleted');
     } catch (e) {
       say(e.message, true);
-    }
-  });
-  $('#checkNow').addEventListener('click', async () => {
-    $('#checkResult').textContent = 'checking';
-    try {
-      const result = await api('/api/admin/check', { method: 'POST', body: '{}' });
-      $('#checkResult').textContent = JSON.stringify(result);
-      await load();
-    } catch (e) {
-      $('#checkResult').textContent = e.message;
     }
   });
   form.addEventListener('submit', (e) => e.preventDefault());

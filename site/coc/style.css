@@ -46,7 +46,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 300;
+  font-weight: 280;
   font-size: 14.5px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -60,7 +60,7 @@ body.menu-open {
 
 h1, h2, h3 {
   font-family: inherit;
-  font-weight: 300;
+  font-weight: 280;
   line-height: 1.35;
   color: var(--text);
   margin: 0;
@@ -90,7 +90,7 @@ a:focus-visible, button:focus-visible {
 }
 
 strong, b {
-  font-weight: 500;
+  font-weight: 450;
   color: var(--text);
 }
 
@@ -313,7 +313,7 @@ mark.current {
   color: var(--text);
   font-family: inherit;
   font-size: 12px;
-  font-weight: 300;
+  font-weight: 280;
   height: 28px;
   padding: 0 40px 0 8px;
   border-radius: 0;
@@ -644,7 +644,7 @@ body.aside-open .aside {
   letter-spacing: 0.06em;
   color: var(--dim);
   margin: 0 0 4px;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .aside a {
@@ -813,7 +813,7 @@ body.aside-open .aside {
   justify-self: end;
   text-align: right;
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.2;
   color: var(--dim);
   font-variant-numeric: tabular-nums;
@@ -884,19 +884,68 @@ body.aside-open .aside {
   object-fit: contain;
 }
 
-.notice-head {
+#noticeMount .notice-status {
+  position: relative;
+  margin: 42px 0 24px;
+}
+
+#noticeMount article {
+  position: relative;
+  margin: 56px 0 0;
+}
+
+#noticeMount article:first-child {
+  margin-top: 42px;
+}
+
+#noticeMount article:last-child {
+  margin-bottom: 24px;
+}
+
+#noticeMount .notice-status::before,
+#noticeMount article::before {
+  content: "";
+  position: absolute;
+  top: -28px;
+  left: -48px;
+  right: -48px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 880px) {
+  #noticeMount .notice-status::before,
+  #noticeMount article::before {
+    left: -20px;
+    right: -20px;
+  }
+}
+
+body.boxed .content .notice-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 16px;
+  font-size: 14px;
+  font-weight: 280;
+}
+
+.notice-type {
+  margin-right: 4px;
+  font-weight: 280;
+  color: var(--dim);
 }
 
 .notice-head time {
   flex: none;
   font-size: 12px;
-  font-weight: 400;
+  font-weight: 300;
   color: var(--dim);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+body.boxed .content .notice-body {
+  padding: 16px 16px 18px;
 }
 
 .notice-body > :first-child {
@@ -908,29 +957,195 @@ body.aside-open .aside {
 }
 
 .notice-body p {
+  max-width: 78ch;
   margin: 0 0 10px;
 }
 
-.notice-body ul,
-.notice-body ol {
-  margin: 0 0 10px;
-  padding-left: 1.3em;
+.notice-body .notice-group {
+  margin-top: 24px;
 }
 
-.notice-foot {
-  font-size: 12px;
+.notice-body .notice-group .notice-label {
+  margin: 0 0 5px;
+  font-size: 14px;
+  font-weight: 280;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.notice-quote {
+  margin: 0;
+  padding: 0 0 0 12px;
+  border-left: 3px solid color-mix(in srgb, var(--accent-dim) 55%, var(--bg));
+  background: none;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.notice-quote,
+.notice-quote p,
+.notice-quote li,
+.notice-quote dt,
+.notice-quote dd {
+  color: color-mix(in srgb, var(--body) 12%, var(--dim));
+}
+
+.notice-body .notice-quote p {
+  margin: 0 0 4px;
+  font-size: inherit;
+}
+
+.notice-body .notice-quote > :last-child {
+  margin-bottom: 0;
+}
+
+.notice-quote ol,
+.notice-quote ul {
+  margin: 0;
+  padding-left: 0;
+  font-size: inherit;
+}
+
+.notice-quote li {
+  margin-bottom: 3px;
+}
+
+.notice-quote li::before {
+  color: inherit;
+}
+
+.notice-body .notice-source {
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.notice-body .notice-quote a {
+  color: inherit;
+}
+
+.notice-body .notice-quote .notice-line {
+  margin: 0 0 3px;
+  overflow-wrap: anywhere;
+}
+
+.notice-deadlines {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 3px 20px;
+  margin: 0;
+}
+
+.notice-deadlines dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+body.boxed .content .notice-foot {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  padding: 0;
+  border-top: 1px solid var(--box-line);
+  font-size: 11px;
   color: var(--dim);
+}
+
+.foot-date,
+.verified,
+.notice-copy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  border-left: 1px solid var(--box-line);
+}
+
+.foot-date {
+  padding: 0 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.notice-copy {
+  width: 28px;
+  padding: 0;
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--dim);
+  cursor: pointer;
+}
+
+.notice-copy svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+}
+
+.notice-copy:hover,
+.notice-copy:focus-visible {
+  background: rgba(128, 128, 128, 0.12);
+  color: var(--text);
+  outline: none;
+}
+
+.verified {
+  width: 28px;
+  color: var(--dim);
+  cursor: default;
+  outline: none;
+}
+
+.verified:hover,
+.verified:focus-visible {
+  background: rgba(128, 128, 128, 0.12);
+  color: var(--text);
+}
+
+.verified::after {
+  content: attr(data-tip);
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  background: var(--sidebar-bg);
+  color: var(--text);
+  font-size: 11px;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+.verified:hover::after,
+.verified:focus-visible::after {
+  opacity: 1;
 }
 
 .notice-status {
   color: var(--dim);
 }
 
-.aside .aside-sec > a .notice-date {
-  margin-left: auto;
-  flex: none;
-  white-space: nowrap;
+.aside #recentNotices > a {
+  display: block;
+  margin-bottom: 8px;
+  padding: 0;
+  border: 0;
+  font-size: 11px;
+  line-height: 1.4;
   color: var(--dim);
+}
+
+.aside #recentNotices > a:hover {
+  background: none;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .admin label {
@@ -960,10 +1175,39 @@ body.aside-open .aside {
   display: flex;
   align-items: center;
   gap: 8px;
+  line-height: 1;
+  cursor: pointer;
 }
 
-.admin .admin-check input {
-  width: auto;
+.admin input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--accent-dim);
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.admin input[type="checkbox"]:checked {
+  background: var(--accent-dim);
+}
+
+.admin input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--bg);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
 }
 
 .admin-group {
@@ -1028,7 +1272,7 @@ body.aside-open .aside {
 
 .admin-note {
   font-size: 12px;
-  font-weight: 400;
+  font-weight: 300;
   color: var(--dim);
 }
 
@@ -1039,5 +1283,115 @@ body.aside-open .aside {
 .admin-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.admin .admin-actions .admin-check {
+  margin: 0;
+}
+
+.admin-field {
+  position: relative;
+  display: block;
+}
+
+.md-tag {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--dim);
+  pointer-events: none;
+  user-select: none;
+}
+
+.admin-item {
+  user-select: none;
+}
+
+.admin input:focus,
+.admin textarea:focus,
+.cselect-button:focus-visible {
+  outline: none;
+  border-color: var(--accent-dim);
+}
+
+.admin-btn:focus-visible {
+  outline: 1px solid var(--accent-dim);
+}
+
+.cselect-native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cselect {
+  position: relative;
+}
+
+.cselect-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cselect-button::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-right: 2px;
+  border-right: 1px solid var(--dim);
+  border-bottom: 1px solid var(--dim);
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.admin .cselect-menu {
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: -1px 0 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 13px;
+  line-height: 1.3;
+  list-style: none;
+}
+
+.admin .cselect-menu li {
+  margin: 0;
+  padding: 6px 10px;
+  color: var(--dim);
+  cursor: pointer;
+}
+
+.admin .cselect-menu li::before {
+  content: none;
+}
+
+.admin .cselect-menu li:hover,
+.admin .cselect-menu li[aria-selected="true"] {
+  color: var(--text);
+}
+
+.admin .cselect-menu li:hover {
+  background: rgba(128, 128, 128, 0.12);
 }
