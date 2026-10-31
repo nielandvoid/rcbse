@@ -204,6 +204,33 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', scrollCheck);
   scrollCheck();
 
+  function jumpToHash() {
+    if (location.hash.length < 2) return;
+    let id;
+    try {
+      id = decodeURIComponent(location.hash.slice(1));
+    } catch (e) {
+      return;
+    }
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    scrollCheck();
+  }
+
+  const jumpScroller = window.innerWidth > 880 ? document.querySelector('.content') : null;
+  const jumpPos = () => (jumpScroller ? jumpScroller.scrollTop : window.scrollY);
+
+  jumpToHash();
+  const jumpedAt = jumpPos();
+  window.addEventListener(
+    'load',
+    () => {
+      if (jumpPos() === jumpedAt) jumpToHash();
+    },
+    { once: true }
+  );
+
   function formatSnippetHeading(heading) {
     if (!heading) return '';
     const numEl = heading.querySelector('.num');

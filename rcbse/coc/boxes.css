@@ -146,6 +146,25 @@ body.coc .content article > blockquote {
     overflow-y: auto;
     scroll-padding-top: 0;
     scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--dim) transparent;
+  }
+
+  body.boxed .content::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  body.boxed .content::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  body.boxed .content::-webkit-scrollbar-thumb {
+    background: var(--dim);
+    border-radius: 3px;
+  }
+
+  body.boxed .content::-webkit-scrollbar-thumb:hover {
+    background: var(--text);
   }
 
   body.boxed .sidebar,

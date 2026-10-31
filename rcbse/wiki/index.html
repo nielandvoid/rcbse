@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#a6a6a6">
+  <title>r/CBSE // Wiki</title>
+  <meta name="description" content="the r/CBSE wiki: guides and answers for r/CBSE members.">
+  <meta property="og:title" content="r/CBSE // Wiki">
+  <meta property="og:description" content="the r/CBSE wiki: guides and answers for r/CBSE members.">
+  <meta property="og:image" content="https://rcbse.com/assets/home.png">
+  <meta property="og:url" content="https://rcbse.com/wiki/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="r/CBSE // Wiki">
+  <meta name="twitter:description" content="the r/CBSE wiki: guides and answers for r/CBSE members.">
+  <meta name="twitter:image" content="https://rcbse.com/assets/home.png">
+  <link rel="icon" type="image/png" href="https://rcbse.com/assets/64x64.png" sizes="64x64">
+  <link rel="shortcut icon" type="image/png" href="https://rcbse.com/assets/64x64.png">
+  <link rel="apple-touch-icon" href="https://rcbse.com/assets/64x64.png">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('cbse-theme');
+        var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = stored ? stored : (systemDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        if (localStorage.getItem('cbse-sidebar') === 'closed') document.documentElement.classList.add('sidebar-collapsed');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../coc/style.css">
+  <link rel="stylesheet" href="../coc/boxes.css">
+</head>
+<body class="boxed">
+  <header class="nav">
+    <div class="nav-left">
+      <button type="button" class="nav-btn" id="sidebarToggle" aria-label="Toggle navigation panel" aria-expanded="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="9" y1="3" x2="9" y2="21"></line>
+        </svg>
+      </button>
+      <div class="nav-title">
+        <a href="https://reddit.com/r/CBSE">r/CBSE</a> <span>// Wiki</span>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <button type="button" class="nav-btn" id="asideToggle" aria-label="Toggle reference panel">
+        <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="15" y1="3" x2="15" y2="21"></line>
+        </svg>
+      </button>
+      <button type="button" class="nav-btn" id="themeToggle" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </button>
+      <button type="button" class="nav-link" id="menuLink" aria-expanded="false" aria-controls="sidebar">[menu]</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-search">
+        <input type="search" id="rulesSearch" placeholder="filter wiki </>" autocomplete="off" spellcheck="false" aria-label="Filter wiki">
+      </div>
+      <nav id="sidenav" aria-label="Wiki index">
+        <a href="#overview" class="nav-link">Overview</a>
+        <a href="#start" class="nav-link">Start Here</a>
+
+        <details>
+          <summary>Getting Help</summary>
+          <div class="sub">
+            <a href="#help">How to ask</a>
+            <a href="#help-title">Titles</a>
+            <a href="#help-include">What to include</a>
+            <a href="#help-flair">Flair</a>
+          </div>
+        </details>
+
+        <details>
+          <summary>FAQ</summary>
+          <div class="sub">
+            <a href="#faq">Common questions</a>
+            <a href="#faq-removed">My post was removed</a>
+            <a href="#faq-promo">Promoting something</a>
+            <a href="#faq-notes">Notes and PDFs</a>
+            <a href="#faq-boards">Other boards</a>
+            <a href="#faq-language">Language</a>
+            <a href="#faq-meta">Feedback</a>
+          </div>
+        </details>
+
+        <a href="#exams" class="nav-link">Exams &amp; Results</a>
+        <a href="#private" class="nav-link">Private Candidates</a>
+        <a href="#discord" class="nav-link">Discord</a>
+        <a href="#contact" class="nav-link">Contact &amp; Appeals</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <p class="page-title">Wiki</p>
+
+      <section id="overview">
+        <h2>Overview</h2>
+        <div class="panel">
+          <p>r/CBSE is a student-first, explicitly inclusive community for current and former CBSE students. This wiki collects the things people ask most often: how to get a good answer, what the rules mean in practice, where to find official information, and who to contact.</p>
+          <p>The <a href="/coc/">Code of Conduct</a> is the rulebook and always wins over anything written here. This wiki explains and points, it doesn't replace it.</p>
+        </div>
+      </section>
+
+      <section id="start">
+        <h2>Start here</h2>
+        <div class="panel">
+          <ol>
+            <li>Read the <a href="/coc/">Code of Conduct</a> once. It is short enough to read in a few minutes.</li>
+            <li>Search the subreddit before you post. Many questions have already been answered, and reposts are removed.</li>
+            <li>For anything official, such as dates, circulars and results, check <a href="https://www.cbse.gov.in" target="_blank" rel="noopener noreferrer">cbse.gov.in</a> first and link it when you post.</li>
+            <li>Join the <a href="https://discord.gg/zkphtqqSdG" target="_blank" rel="noopener noreferrer">Discord server</a> if you want quicker conversation and announcements.</li>
+            <li>If something goes wrong with a removal or a ban, don't argue in the thread. Use the appeal route under <a href="#contact">Contact &amp; appeals</a>.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="help">
+        <h2>Getting help</h2>
+        <div class="panel">
+          <p>People answer posts that are easy to answer. A little effort in the title and the body gets you a faster, better reply.</p>
+        </div>
+
+        <article id="help-title">
+          <h3>Write a title that says what you need</h3>
+          <p>The title has to describe the whole post, so "Help needed" or "Doubt" on its own gets removed. Say the subject, the chapter or topic, and what you are stuck on <a class="rule-ref" href="/coc/#rule-6-1">[6.1]</a>.</p>
+          <ul>
+            <li><strong>Not enough:</strong> Help needed.</li>
+            <li><strong>Better:</strong> Class 12 Physics, Ray Optics: how do I find the image position for a lens with two media?</li>
+          </ul>
+        </article>
+
+        <article id="help-include">
+          <h3>What to include</h3>
+          <ul>
+            <li>Your class, subject and the exact chapter or topic.</li>
+            <li>What you have already tried, and where you got stuck.</li>
+            <li>The question itself, typed out or as a clear photo. Don't post an unexplained video or a two or three word post <a class="rule-ref" href="/coc/#rule-3-2">[3.2]</a>.</li>
+            <li>A source for any official claim, such as a circular, with its number and date <a class="rule-ref" href="/coc/#rule-8-2">[8.2]</a>.</li>
+          </ul>
+        </article>
+
+        <article id="help-flair">
+          <h3>Flair</h3>
+          <p>Use the flair that matches your post. On Discord, only take class and pronoun roles that genuinely fit you <a class="rule-ref" href="/coc/#rule-6-2">[6.2]</a>.</p>
+        </article>
+
+      </section>
+
+      <section id="faq">
+        <h2>Common questions</h2>
+        <div class="panel">
+          <p>Short answers, each with the rule behind it. The rule number links to the full text.</p>
+        </div>
+
+        <article id="faq-removed">
+          <h3>My post or comment was removed. What now?</h3>
+          <p>The removal message names the rule and quotes it. Read that first. If you think it was a mistake, appeal privately through ModMail or a <code>#support-ticket</code> on Discord, and include the content and why you think the action was wrong. Don't repost it and don't argue in the thread <a class="rule-ref" href="/coc/#rule-7-1">[7.1]</a>.</p>
+        </article>
+
+        <article id="faq-promo">
+          <h3>Can I post my channel, app, survey or fundraiser?</h3>
+          <p>Not without approval. Send a ModMail first and wait for a yes. Unapproved promotion is removed, and posting it again after a decline means stricter action. That covers ads, surveys, fundraisers and links that collect user data <a class="rule-ref" href="/coc/#rule-4-3">[4.3]</a> <a class="rule-ref" href="/coc/#rule-4-4">[4.4]</a>. Buying, selling or trading books, study material and courses is not allowed at all.</p>
+        </article>
+
+        <article id="faq-notes">
+          <h3>Can I ask for or share notes, PDFs and course links?</h3>
+          <p>You can share your own notes and free official material. You can't share or ask for pirated books, courses or paid material, or links to Telegram and WhatsApp groups and drives that share them <a class="rule-ref" href="/coc/#rule-4-1">[4.1]</a>. Official textbooks, sample papers and marking schemes are free from CBSE and NCERT.</p>
+        </article>
+
+        <article id="faq-boards">
+          <h3>I'm not from CBSE. Can I post?</h3>
+          <p>Yes. Anyone who is studying or has studied in CBSE can take part, and students from other boards are welcome to share their experiences <a class="rule-ref" href="/coc/#scope">[Scope]</a>.</p>
+        </article>
+
+        <article id="faq-language">
+          <h3>Can I post in Hindi or another language?</h3>
+          <p>Yes. Every language spoken in India is allowed. If a moderator asks, you need to give a translation for anyone who doesn't understand it <a class="rule-ref" href="/coc/#rule-5-1">[5.1]</a>.</p>
+        </article>
+
+        <article id="faq-meta">
+          <h3>Where do I give feedback about the subreddit or the mods?</h3>
+          <p>Through ModMail or the monthly meta threads, not in ordinary posts or channels. Slight meta references are fine, but meta-drama and callouts aimed at moderators are not <a class="rule-ref" href="/coc/#rule-7-1">[7.1]</a>.</p>
+        </article>
+
+      </section>
+
+      <section id="exams">
+        <h2>Exams &amp; results</h2>
+        <div class="panel">
+          <p>Dates, procedures and fees change from year to year, so this wiki doesn't try to list them. Official information comes from CBSE and nowhere else.</p>
+          <ul>
+            <li><a href="https://www.cbse.gov.in" target="_blank" rel="noopener noreferrer">cbse.gov.in</a> for circulars, datesheets, admit cards, results and notices.</li>
+            <li><a href="https://cbseacademic.nic.in" target="_blank" rel="noopener noreferrer">cbseacademic.nic.in</a> for the curriculum, sample papers and marking schemes.</li>
+          </ul>
+          <p>Before you post news such as a date, a syllabus change or a leak, check it on the official site. Rumours and unverified claims are removed <a class="rule-ref" href="/coc/#rule-8-1">[8.1]</a>. When you post a notice, show the circular number and date <a class="rule-ref" href="/coc/#rule-8-2">[8.2]</a>.</p>
+        </div>
+      </section>
+
+      <section id="private">
+        <h2>Private candidates</h2>
+        <div class="panel">
+          <p>Private candidate forms and deadlines are published by CBSE each year. We post the current notice, the deadlines and a plain-language explainer in <a href="https://discord.com/channels/1123120163991060691/1123127638882537543" target="_blank" rel="noopener noreferrer">the Discord announcements channel</a>.</p>
+          <p>Apply only through the official page: <a href="https://www.cbse.gov.in/cbsenew/private/pvt.html" target="_blank" rel="noopener noreferrer">cbse.gov.in/cbsenew/private/pvt.html</a>. Read the circular for eligibility and dates before you apply.</p>
+        </div>
+      </section>
+
+      <section id="discord">
+        <h2>Discord</h2>
+        <div class="panel">
+          <p>The <a href="https://discord.gg/zkphtqqSdG" target="_blank" rel="noopener noreferrer">r/CBSE Discord server</a> is where announcements, explainers and quicker conversation happen. The same Code of Conduct applies there.</p>
+          <p>Use the right channel for your topic, and cooperate when a moderator asks you to move <a class="rule-ref" href="/coc/#rule-3-1">[3.1]</a>.</p>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact &amp; appeals</h2>
+        <div class="panel">
+          <ul>
+            <li><strong>ModMail</strong> for promotion or fundraiser approval, feedback, and appeals: <a href="https://www.reddit.com/message/compose?to=r/CBSE" target="_blank" rel="noopener noreferrer">message the mods</a>.</li>
+            <li><strong>#support-ticket</strong> on Discord for appeals and help, once you have joined the server: <a href="https://discord.com/channels/1123120163991060691/1170782600831442985" target="_blank" rel="noopener noreferrer">open a ticket</a>.</li>
+          </ul>
+          <p>When you appeal, include the content in question and why you think the action was a mistake. A moderator will review it and reply <a class="rule-ref" href="/coc/#rule-9">[Rule 9]</a>.</p>
+        </div>
+      </section>
+
+      <footer class="content-foot">
+        r/CBSE Moderators / last updated october 31st, 2026
+        <div class="foot-links">
+          <a href="https://reddit.com/r/CBSE" target="_blank" rel="noopener noreferrer">Reddit</a>
+          <a href="https://discord.gg/zkphtqqSdG" target="_blank" rel="noopener noreferrer">Discord</a>
+          <a href="https://x.com/redditCBSE" target="_blank" rel="noopener noreferrer">Twitter</a>
+          <a href="https://www.reddit.com/message/compose?to=r/CBSE" target="_blank" rel="noopener noreferrer">ModMail</a>
+        </div>
+      </footer>
+    </main>
+
+    <aside class="aside" id="aside">
+      <div class="aside-sec">
+        <p class="aside-title">Community</p>
+        <div class="aside-stats">
+          <a class="stat" href="https://reddit.com/r/CBSE" target="_blank" rel="noopener noreferrer" aria-label="r/CBSE on Reddit">
+            <svg class="stat-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" role="img" aria-label="Subreddit members">
+              <path d="M6.167 8a.83.83 0 0 0-.83.83c0 .459.372.84.83.831a.831.831 0 0 0 0-1.661m1.843 3.647c.315 0 1.403-.038 1.976-.611a.23.23 0 0 0 0-.306.213.213 0 0 0-.306 0c-.353.363-1.126.487-1.67.487-.545 0-1.308-.124-1.671-.487a.213.213 0 0 0-.306 0 .213.213 0 0 0 0 .306c.564.563 1.652.61 1.977.61zm.992-2.807c0 .458.373.83.831.83s.83-.381.83-.83a.831.831 0 0 0-1.66 0z"/>
+              <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.828-1.165c-.315 0-.602.124-.812.325-.801-.573-1.9-.945-3.121-.993l.534-2.501 1.738.372a.83.83 0 1 0 .83-.869.83.83 0 0 0-.744.468l-1.938-.41a.2.2 0 0 0-.153.028.2.2 0 0 0-.086.134l-.592 2.788c-1.24.038-2.358.41-3.17.992-.21-.2-.496-.324-.81-.324a1.163 1.163 0 0 0-.478 2.224q-.03.17-.029.353c0 1.795 2.091 3.256 4.669 3.256s4.668-1.451 4.668-3.256c0-.114-.01-.238-.029-.353.401-.181.688-.592.688-1.069 0-.65-.525-1.165-1.165-1.165"/>
+            </svg>
+            <span class="stat-num" id="redditStat">427k</span>
+          </a>
+          <a class="stat" href="https://discord.gg/zkphtqqSdG" target="_blank" rel="noopener noreferrer" aria-label="r/CBSE on Discord">
+            <svg class="stat-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" role="img" aria-label="Discord members">
+              <path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612"/>
+            </svg>
+            <span class="stat-num" id="discordStat">8.2k</span>
+            <span class="stat-sub" id="discordOnline" hidden></span>
+          </a>
+          <a class="stat" href="https://x.com/redditCBSE" target="_blank" rel="noopener noreferrer" aria-label="@redditCBSE on X">
+            <svg class="stat-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" role="img" aria-label="X followers">
+              <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/>
+            </svg>
+            <span class="stat-num" id="twitterStat">519</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="aside-sec">
+        <p class="aside-title">Support</p>
+        <a href="https://www.reddit.com/message/compose?to=r/CBSE" target="_blank" rel="noopener noreferrer"><svg class="stat-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M6.167 8a.83.83 0 0 0-.83.83c0 .459.372.84.83.831a.831.831 0 0 0 0-1.661m1.843 3.647c.315 0 1.403-.038 1.976-.611a.23.23 0 0 0 0-.306.213.213 0 0 0-.306 0c-.353.363-1.126.487-1.67.487-.545 0-1.308-.124-1.671-.487a.213.213 0 0 0-.306 0 .213.213 0 0 0 0 .306c.564.563 1.652.61 1.977.61zm.992-2.807c0 .458.373.83.831.83s.83-.381.83-.83a.831.831 0 0 0-1.66 0z"/><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.828-1.165c-.315 0-.602.124-.812.325-.801-.573-1.9-.945-3.121-.993l.534-2.501 1.738.372a.83.83 0 1 0 .83-.869.83.83 0 0 0-.744.468l-1.938-.41a.2.2 0 0 0-.153.028.2.2 0 0 0-.086.134l-.592 2.788c-1.24.038-2.358.41-3.17.992-.21-.2-.496-.324-.81-.324a1.163 1.163 0 0 0-.478 2.224q-.03.17-.029.353c0 1.795 2.091 3.256 4.669 3.256s4.668-1.451 4.668-3.256c0-.114-.01-.238-.029-.353.401-.181.688-.592.688-1.069 0-.65-.525-1.165-1.165-1.165"/></svg><span>ModMail</span></a>
+        <a href="https://discord.com/channels/1123120163991060691/1170782600831442985" target="_blank" rel="noopener noreferrer"><svg class="stat-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612"/></svg><span>#support-ticket</span></a>
+      </div>
+
+      <div class="aside-sec">
+        <p class="aside-title">Reference</p>
+        <a href="/coc/"><img class="stat-icon" src="../assets/64x64.png" alt="" width="16" height="16"><span>Code of Conduct</span></a>
+        <a href="https://www.cbse.gov.in" target="_blank" rel="noopener noreferrer"><span>cbse.gov.in</span></a>
+        <a href="https://cbseacademic.nic.in" target="_blank" rel="noopener noreferrer"><span>cbseacademic.nic.in</span></a>
+      </div>
+    </aside>
+  </div>
+
+  <script src="../coc/script.js" defer></script>
+</body>
+</html>
