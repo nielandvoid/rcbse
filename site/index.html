@@ -61,11 +61,29 @@
     }
     :root[data-theme="light"] {
       --bg: #ffffff;
-      --text: #111111;
-      --dim: #555555;
+      --text: #505050;
+      --dim: #858585;
       --line: #dedede;
-      --accent: #111111;
-      --body: #222222;
+      --accent: #5a5a5a;
+      --body: #626262;
+    }
+    html::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      background: rgba(0, 0, 0, 0.14);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    html[data-theme="light"]::after {
+      opacity: 1;
+    }
+    @media print {
+      html::after {
+        display: none;
+      }
     }
     * {
       box-sizing: border-box;
