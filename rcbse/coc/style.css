@@ -234,7 +234,7 @@ mark {
 .sidebar::-webkit-scrollbar-thumb,
 .aside::-webkit-scrollbar-thumb {
   background: var(--dim);
-  border-radius: 3px;
+  border-radius: 0;
 }
 
 .sidebar::-webkit-scrollbar-thumb:hover,

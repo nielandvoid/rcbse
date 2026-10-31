@@ -160,7 +160,7 @@ body.coc .content article > blockquote {
 
   body.boxed .content::-webkit-scrollbar-thumb {
     background: var(--dim);
-    border-radius: 3px;
+    border-radius: 0;
   }
 
   body.boxed .content::-webkit-scrollbar-thumb:hover {
