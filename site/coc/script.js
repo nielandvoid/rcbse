@@ -670,6 +670,7 @@ document.addEventListener('DOMContentLoaded', () => {
     parts.push('', 'Link to the official notice:', quote(`<${n.cbseUrl}>`));
     n.links.forEach((l) => parts.push('', `${capitalise(l.label)}:`, quote(`<${l.url}>`)));
     parts.push(`source: <${n.source}>`);
+    parts.push('', 'Read on rcbse.com:', quote(`<https://rcbse.com/notices/#${n.id}>`));
     return parts.join('\n');
   }
 
