@@ -9,7 +9,7 @@
     "run_worker_first": ["/api/*"]
   },
   "kv_namespaces": [{ "binding": "NOTICES", "id": "30e697e162e0497d86a04fd9c533b2e9" }],
-  "triggers": { "crons": [] },
+  "triggers": { "crons": ["*/10 * * * *"] },
   "vars": {
     "SITE_ORIGIN": "https://rcbse.com",
     "ANNOUNCE_ROLE_ID": "1566055435050418206"

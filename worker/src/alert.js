@@ -1,4 +1,4 @@
-import { typeLabel, DEFAULT_SOURCE, DEFAULT_DEADLINES_TITLE } from './notices.js';
+import { typeLabel, DEFAULT_SRC, DEFAULT_DEADLINES_TITLE } from './notices.js';
 
 const MESSAGE_LIMIT = 1900;
 
@@ -69,7 +69,7 @@ export function announcementText(notice, roleId = '') {
   }
   parts.push('', 'Link to the official notice:', quote(`<${notice.cbseUrl}>`));
   notice.links.forEach((l) => parts.push('', `${capitalise(l.label)}:`, quote(`<${l.url}>`)));
-  parts.push(`source: <${notice.source || DEFAULT_SOURCE}>`);
+  parts.push(`source: <${notice.source || DEFAULT_SRC}>`);
   return parts.join('\n');
 }
 

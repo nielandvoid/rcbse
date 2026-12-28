@@ -2,6 +2,7 @@ import { fetchLatest } from './scrape.js';
 import { verifySession, login, logout } from './auth.js';
 import { discord, newEntryMessage, publishedMessage, announcementMessages, isRoleId } from './alert.js';
 import { buildNotice, publicView, byNewest } from './notices.js';
+import { FEED_CRON, readFeed, refreshFeed } from './feeds.js';
 
 const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), {
@@ -143,6 +144,15 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    const source = url.pathname.match(/^\/api\/(cbse|nta)$/)?.[1];
+    if (source) {
+      const headers = { 'Access-Control-Allow-Origin': '*', 'X-Content-Type-Options': 'nosniff' };
+      if (request.method !== 'GET') return json({ error: 'method not allowed' }, 405, { ...headers, Allow: 'GET' });
+      const snapshot = await readFeed(env, source);
+      if (!snapshot) return json({ error: 'feed unavailable' }, 503, { ...headers, 'Cache-Control': 'no-store', 'Retry-After': '60' });
+      return json(snapshot, 200, { ...headers, 'Cache-Control': 'public, max-age=60' });
+    }
+
     if (url.pathname === '/api/notices' && request.method === 'GET') {
       const notices = (await read(env, 'notices', [])).filter((n) => n.status === 'published');
       return json(notices.sort(byNewest).map(publicView), 200, { 'Cache-Control': 'public, max-age=60' });
@@ -154,6 +164,14 @@ export default {
   },
 
   async scheduled(event, env, ctx) {
+    if (event.cron === FEED_CRON) {
+      for (const source of ['cbse', 'nta']) {
+        ctx.waitUntil(refreshFeed(env, source)
+          .then((result) => console.log(`${source} feed: ${JSON.stringify(result)}`))
+          .catch((err) => console.error(`${source} refresh failed: ${err.message}`)));
+      }
+      return;
+    }
     ctx.waitUntil(checkCbse(env).then((result) => console.log(`cbse check: ${JSON.stringify(result)}`)));
   },
 };

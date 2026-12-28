@@ -11,7 +11,7 @@ export const TYPES = {
   misc: '[MISC.]',
 };
 
-export const DEFAULT_SOURCE = 'https://cbse.gov.in/';
+export const DEFAULT_SRC = 'https://cbse.gov.in/';
 export const DEFAULT_DEADLINES_TITLE = 'Deadlines';
 
 export const typeLabel = (type) => TYPES[type] || TYPES.notice;
@@ -47,7 +47,7 @@ export function buildNotice(input, existing) {
   if (!isRealDate(String(input.date || ''))) return { error: 'the date must look like dd/mm/yyyy' };
   if (!isHttp(input.cbseUrl)) return { error: 'the CBSE link must be an http or https address' };
 
-  const source = text(input.source, 500) || DEFAULT_SOURCE;
+  const source = text(input.source, 500) || DEFAULT_SRC;
   if (!isHttp(source)) return { error: 'the source must be an http or https address' };
 
   const type = input.type == null || input.type === '' ? 'notice' : input.type;
@@ -115,7 +115,7 @@ export const publicView = ({ id, type, title, date, cbseUrl, source, what, who, 
   title,
   date,
   cbseUrl,
-  source: source || DEFAULT_SOURCE,
+  source: source || DEFAULT_SRC,
   what,
   who: who || '',
   todo: todo || '',
