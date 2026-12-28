@@ -1,6 +1,7 @@
 const BASE = 'https://www.cbse.gov.in/cbsenew/';
 export const CBSE_SRC = 'https://www.cbse.gov.in/cbsenew/cbse.html';
 export const NTA_SRC = 'https://nta.ac.in/NoticeBoardArchive';
+export const JEE_SRC = 'https://jeemain.nta.nic.in/';
 const MAX_HTML_BYTES = 4_000_000;
 const ENTITIES = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&apos;': "'", '&nbsp;': ' ' };
 
@@ -47,7 +48,7 @@ const fetchListing = async (source, fetchFn) => {
   const { hostname } = new URL(source);
   const res = await fetchFn(source, {
     headers: { Accept: 'text/html', 'User-Agent': 'Mozilla/5.0' },
-    redirect: 'error',
+    redirect: 'manual',
     signal: AbortSignal.timeout(12_000),
   });
   if (!res.ok) throw new Error(`${hostname}: HTTP ${res.status}`);
@@ -89,4 +90,40 @@ export function parseNtaLatest(html) {
 
 export async function fetchNtaLatest(fetchFn = fetch) {
   return parseNtaLatest(await fetchListing(NTA_SRC, fetchFn));
+}
+
+export function parseJeeLatest(html) {
+  const clean = html.replace(/<!--[\s\S]*?-->/g, '');
+  const heading = clean.match(/<span\b[^>]*>\s*Public Notices\s*<\/span>\s*<\/a>\s*<\/h[1-6]>\s*<\/div>/i);
+  if (!heading) return [];
+  const body = clean.slice(heading.index + heading[0].length);
+  const list = body.match(/^\s*<div\b[^>]*class=["']vc_tta-panel-body["'][^>]*>\s*<div\b[^>]*class=["']gen-list\b[^"']*["'][^>]*>\s*<ul\b[^>]*>([\s\S]*?)<\/ul>/i);
+  if (!list) return [];
+
+  const entries = [];
+  for (const link of list[1].matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+    if (!/(?:^|\s)download(?:\s|=|$)/i.test(link[1])) continue;
+    const href = link[1].match(/\shref\s*=\s*["']([^"']+)["']/i)?.[1];
+    if (!href) continue;
+    let url;
+    try {
+      url = new URL(decode(href), JEE_SRC);
+    } catch {
+      continue;
+    }
+    if (!['https://jeemain.nta.nic.in', 'https://cdnbbsr.s3waas.gov.in', 'https://cdn.s3waas.gov.in'].includes(url.origin)
+      || url.username || url.password || !/\.pdf$/i.test(url.pathname)) continue;
+
+    const title = decode(link[2].replace(/<[^>]*>/g, ' ').replace(/&#(x[\da-f]+|\d+);/gi, (entity, value) => {
+      const code = Number(value[0].toLowerCase() === 'x' ? `0${value}` : value);
+      return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : entity;
+    })).replace(/\s+/g, ' ').trim();
+    if (title) entries.push({ title, url: url.href, date: null });
+    if (entries.length === 50) break;
+  }
+  return entries;
+}
+
+export async function fetchJeeLatest(fetchFn = fetch) {
+  return parseJeeLatest(await fetchListing(JEE_SRC, fetchFn));
 }

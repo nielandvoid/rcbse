@@ -2,7 +2,7 @@ import { fetchLatest } from './scrape.js';
 import { verifySession, login, logout } from './auth.js';
 import { discord, newEntryMessage, publishedMessage, announcementMessages, isRoleId } from './alert.js';
 import { buildNotice, publicView, byNewest } from './notices.js';
-import { FEED_CRON, readFeed, refreshFeed } from './feeds.js';
+import { FEED_CRON, FEED_SOURCES, readFeed, refreshFeed } from './feeds.js';
 
 const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), {
@@ -144,8 +144,8 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    const source = url.pathname.match(/^\/api\/(cbse|nta)$/)?.[1];
-    if (source) {
+    const source = url.pathname.match(/^\/api\/([^/]+)$/)?.[1];
+    if (FEED_SOURCES.includes(source)) {
       const headers = { 'Access-Control-Allow-Origin': '*', 'X-Content-Type-Options': 'nosniff' };
       if (request.method !== 'GET') return json({ error: 'method not allowed' }, 405, { ...headers, Allow: 'GET' });
       const snapshot = await readFeed(env, source);
@@ -165,7 +165,7 @@ export default {
 
   async scheduled(event, env, ctx) {
     if (event.cron === FEED_CRON) {
-      for (const source of ['cbse', 'nta']) {
+      for (const source of FEED_SOURCES) {
         ctx.waitUntil(refreshFeed(env, source)
           .then((result) => console.log(`${source} feed: ${JSON.stringify(result)}`))
           .catch((err) => console.error(`${source} refresh failed: ${err.message}`)));

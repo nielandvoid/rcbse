@@ -1,10 +1,12 @@
-import { fetchLatest, fetchNtaLatest, CBSE_SRC, NTA_SRC } from './scrape.js';
+import { fetchJeeLatest, fetchLatest, fetchNtaLatest, CBSE_SRC, JEE_SRC, NTA_SRC } from './scrape.js';
 
 export const FEED_CRON = '*/10 * * * *';
 const feeds = {
   cbse: { url: CBSE_SRC, read: () => fetchLatest(fetch, 50) },
   nta: { url: NTA_SRC, read: () => fetchNtaLatest() },
+  jeemain: { url: JEE_SRC, read: () => fetchJeeLatest() },
 };
+export const FEED_SOURCES = Object.keys(feeds);
 const snapshotKey = (source) => `${source}:latest:v1`;
 const STALE_MS = 30 * 60_000;
 const encoder = new TextEncoder();
