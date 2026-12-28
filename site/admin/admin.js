@@ -140,6 +140,7 @@
     form.who.value = n.who || '';
     form.todo.value = n.todo || '';
     form.verified.checked = !!n.verified;
+    form.deadlinesTitle.value = n.deadlinesTitle || '';
     $('#deadlineRows').replaceChildren();
     $('#linkRows').replaceChildren();
     (n.deadlines || []).forEach((d) => addRow($('#deadlineRows'), 'deadline', d.label, d.date));
@@ -162,6 +163,7 @@
       what: form.what.value,
       who: form.who.value,
       todo: form.todo.value,
+      deadlinesTitle: form.deadlinesTitle.value,
       deadlines: rows('#deadlineRows').map(([label, date]) => ({ label, date })),
       links: rows('#linkRows').map(([label, url]) => ({ label, url })),
       verified: form.verified.checked,

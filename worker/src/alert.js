@@ -1,4 +1,4 @@
-import { typeLabel, DEFAULT_SOURCE } from './notices.js';
+import { typeLabel, DEFAULT_SOURCE, DEFAULT_DEADLINES_TITLE } from './notices.js';
 
 const MESSAGE_LIMIT = 1900;
 
@@ -46,7 +46,7 @@ export function publishedMessage(notice, kind, origin) {
     kind,
     `title: ${typeLabel(notice.type)} ${notice.title}`,
     `date: ${prettyDate(notice.date)}`,
-    `notice: <${origin}/notices/#${notice.id}>`,
+    `notice: <${origin}/noticeboard/#${notice.id}>`,
     `edit: <${origin}/admin/?edit=${encodeURIComponent(notice.id)}>`,
   ].join('\n');
 }
@@ -65,7 +65,7 @@ export function announcementText(notice, roleId = '') {
   if (notice.who) parts.push('', 'Applicable to:', quote(notice.who.trim()));
   if (notice.todo) parts.push('', 'What to do:', quote(notice.todo.trim()));
   if (notice.deadlines.length) {
-    parts.push('', 'Deadlines:', quote(notice.deadlines.map((d) => `${d.label} / ${d.date}`).join('\n')));
+    parts.push('', `${notice.deadlinesTitle || DEFAULT_DEADLINES_TITLE}:`, quote(notice.deadlines.map((d) => `${d.label} / ${d.date}`).join('\n')));
   }
   parts.push('', 'Link to the official notice:', quote(`<${notice.cbseUrl}>`));
   notice.links.forEach((l) => parts.push('', `${capitalise(l.label)}:`, quote(`<${l.url}>`)));

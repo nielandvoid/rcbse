@@ -661,16 +661,19 @@ document.addEventListener('DOMContentLoaded', () => {
         .split('\n')
         .map((line) => `> ${line}`.trimEnd())
         .join('\n');
-    const parts = [`${n.label} ${n.title}`, '', n.what.trim()];
+    const date = formatDate(n.date);
+    const parts = [`${n.label} ${n.title}`, ''];
+    if (date) parts.push(`-# ${date}`);
+    parts.push(n.what.trim());
     if (n.who) parts.push('', 'Applicable to:', quote(n.who.trim()));
     if (n.todo) parts.push('', 'What to do:', quote(n.todo.trim()));
     if (n.deadlines.length) {
-      parts.push('', 'Deadlines:', quote(n.deadlines.map((d) => `${d.label} / ${d.date}`).join('\n')));
+      parts.push('', `${n.deadlinesTitle || 'Deadlines'}:`, quote(n.deadlines.map((d) => `${d.label} / ${d.date}`).join('\n')));
     }
     parts.push('', 'Link to the official notice:', quote(`<${n.cbseUrl}>`));
     n.links.forEach((l) => parts.push('', `${capitalise(l.label)}:`, quote(`<${l.url}>`)));
     parts.push(`source: <${n.source}>`);
-    parts.push('', 'Read on rcbse.com:', quote(`<https://rcbse.com/notices/#${n.id}>`));
+    parts.push('', 'Read on rcbse.com:', quote(`<https://rcbse.com/noticeboard/#${n.id}>`));
     return parts.join('\n');
   }
 
@@ -686,7 +689,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (n.deadlines.length) {
       parts.push(
         group(
-          'Deadlines:',
+          `${escapeHtml(n.deadlinesTitle || 'Deadlines')}:`,
           '<dl class="notice-deadlines">' +
             n.deadlines.map((d) => `<dt>${escapeHtml(d.label)}</dt><dd>${escapeHtml(d.date)}</dd>`).join('') +
             '</dl>'
@@ -772,12 +775,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!list || !list.length) return;
       list.slice(0, 3).forEach((n) => {
         const a = document.createElement('a');
-        a.href = `/notices/#${n.id}`;
+        a.href = `/noticeboard/#${n.id}`;
         a.textContent = n.title;
         recentNotices.appendChild(a);
       });
       const board = document.createElement('a');
-      board.href = '/notices/';
+      board.href = '/noticeboard/';
       board.textContent = 'Noticeboard';
       recentNotices.appendChild(board);
       recentNotices.hidden = false;

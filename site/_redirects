@@ -1,0 +1,6 @@
+/notices /noticeboard/ 301
+/notices/* /noticeboard/:splat 301
+/coc /coc/ 301
+/mod-guide /mod-guide/ 301
+/noticeboard /noticeboard/ 301
+/admin /admin/ 301

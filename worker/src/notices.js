@@ -12,6 +12,7 @@ export const TYPES = {
 };
 
 export const DEFAULT_SOURCE = 'https://cbse.gov.in/';
+export const DEFAULT_DEADLINES_TITLE = 'Deadlines';
 
 export const typeLabel = (type) => TYPES[type] || TYPES.notice;
 
@@ -68,6 +69,7 @@ export function buildNotice(input, existing) {
     .slice(0, 8)
     .map((d) => ({ label: text(d && d.label, 40), date: text(d && d.date, 40) }))
     .filter((d) => d.label && d.date);
+  const deadlinesTitle = text(input.deadlinesTitle, 30);
 
   const links = [];
   for (const l of (Array.isArray(input.links) ? input.links : []).slice(0, 8)) {
@@ -95,6 +97,7 @@ export function buildNotice(input, existing) {
       cbseUrl: input.cbseUrl,
       source,
       ...fields,
+      deadlinesTitle,
       deadlines,
       links,
       verified: input.verified === true,
@@ -105,7 +108,7 @@ export function buildNotice(input, existing) {
   };
 }
 
-export const publicView = ({ id, type, title, date, cbseUrl, source, what, who, todo, deadlines, links, updated, html }) => ({
+export const publicView = ({ id, type, title, date, cbseUrl, source, what, who, todo, deadlinesTitle, deadlines, links, updated, html }) => ({
   id,
   type: type || 'notice',
   label: typeLabel(type),
@@ -116,6 +119,7 @@ export const publicView = ({ id, type, title, date, cbseUrl, source, what, who, 
   what,
   who: who || '',
   todo: todo || '',
+  deadlinesTitle: deadlinesTitle || DEFAULT_DEADLINES_TITLE,
   deadlines,
   links,
   updated,

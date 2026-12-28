@@ -47,11 +47,15 @@ check('public view carries the raw markdown for copying', publicView(buildNotice
 check('public view hides internal fields', !('verified' in publicView(buildNotice(base, []).notice)) && !('status' in publicView(buildNotice(base, []).notice)));
 check('pretty date', prettyDate('2026-10-07') === '07/10/2026' && prettyDate('') === 'no date');
 const msg = publishedMessage({ id: 'x-1', type: 'announcement', title: 'T', date: '2026-10-07' }, 'new entry published', 'https://rcbse.com');
-check('published message layout', msg === ['new entry published', 'title: [ANN.] T', 'date: 07/10/2026', 'notice: <https://rcbse.com/notices/#x-1>', 'edit: <https://rcbse.com/admin/?edit=x-1>'].join('\n'), msg);
+check('published message layout', msg === ['new entry published', 'title: [ANN.] T', 'date: 07/10/2026', 'notice: <https://rcbse.com/noticeboard/#x-1>', 'edit: <https://rcbse.com/admin/?edit=x-1>'].join('\n'), msg);
 
 const sample = buildNotice({ ...base, type: 'announcement', title: 'e-Integrity Pledge', what: 'Intro **bold**.', who: 'Anyone.', todo: '1. One\n2. Two', deadlines: [{ label: 'deadline', date: '23/10/2026' }], links: [{ label: 'explainer', url: 'https://discord.com/x' }] }, []).notice;
 const text = announcementText(sample);
 check('announcement layout', text === ['[ANN.] e-Integrity Pledge', '', 'Intro **bold**.', '', 'Applicable to:', '> Anyone.', '', 'What to do:', '> 1. One', '> 2. Two', '', 'Deadlines:', '> deadline / 23/10/2026', '', 'Link to the official notice:', '> <https://www.cbse.gov.in/x.pdf>', '', 'Explainer:', '> <https://discord.com/x>', 'source: <https://cbse.gov.in/>'].join('\n'), text);
+check('deadlines heading defaults', publicView(sample).deadlinesTitle === 'Deadlines');
+const renamed = buildNotice({ ...base, what: 'x', deadlinesTitle: 'Practical dates', deadlines: [{ label: 'regular', date: '01/01/2027' }] }, []).notice;
+check('custom deadlines heading is kept', publicView(renamed).deadlinesTitle === 'Practical dates');
+check('custom deadlines heading in discord text', announcementText(renamed).includes('Practical dates:\n> regular / 01/01/2027'));
 check('source defaults to cbse.gov.in', buildNotice(base, []).notice.source === 'https://cbse.gov.in/');
 check('custom source is kept', buildNotice({ ...base, source: 'https://cbseacademic.nic.in/' }, []).notice.source === 'https://cbseacademic.nic.in/');
 check('bad source rejected', !!buildNotice({ ...base, source: 'nope' }, []).error);

@@ -62,7 +62,7 @@
     :root[data-theme="light"] {
       --bg: #ffffff;
       --text: #505050;
-      --dim: #858585;
+      --dim: #6e6e6e;
       --line: #dedede;
       --accent: #5a5a5a;
       --body: #626262;
@@ -160,15 +160,14 @@
       margin-top: 12px;
     }
     nav a {
-      color: var(--text);
-      text-decoration: underline;
-      text-decoration-color: var(--dim);
+      color: var(--body);
+      text-decoration: none;
       text-underline-offset: 3px;
       width: fit-content;
-      font-size: 14px;
+      font-size: 14.5px;
     }
     nav a:hover {
-      text-decoration-color: currentColor;
+      text-decoration: underline;
     }
     nav a span {
       color: var(--dim);
@@ -177,14 +176,47 @@
       text-decoration: none;
       display: inline-block;
     }
+    [hidden] {
+      display: none !important;
+    }
+    .latest {
+      margin: 0 0 4px;
+      font-size: 14.5px;
+      color: var(--body);
+    }
+    .latest a {
+      color: var(--body);
+      text-decoration: none;
+      text-underline-offset: 3px;
+    }
+    .latest a:hover {
+      text-decoration: underline;
+    }
+    .latest span {
+      margin-left: 6px;
+      font-size: 12px;
+      color: var(--dim);
+    }
+    html {
+      overflow-x: clip;
+    }
     footer {
-      margin-top: 48px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
+      position: relative;
+      margin: 48px calc(50% - 50vw) 0;
+      padding: 16px 24px 0;
       color: var(--dim);
       font-size: 12px;
       display: flex;
       justify-content: space-between;
+    }
+    footer::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--line);
     }
   </style>
 </head>
@@ -202,17 +234,19 @@
     <h1>r/CBSE</h1>
     <p>A student-first community for CBSE students to connect, discuss, share resources, and help each other out.</p>
 
+    <p class="latest" id="latestNotice" hidden>Recent: <a id="latestLink" href="/noticeboard/"></a><span id="latestDate"></span></p>
+
     <nav>
       <a href="/coc/">Code of Conduct</a>
-      <a href="/notices/">Noticeboard</a>
-      <a href="https://reddit.com/r/CBSE" target="_blank" rel="noopener noreferrer">Reddit</a>
-      <a href="https://dsc.gg/rcbse" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="/noticeboard/">Noticeboard</a>
+      <a href="https://reddit.com/r/CBSE" target="_blank" rel="noopener noreferrer">Reddit<span id="redditStat">429k</span></a>
+      <a href="https://dsc.gg/rcbse" target="_blank" rel="noopener noreferrer">Discord<span id="discordStat" hidden></span></a>
       <a href="https://x.com/redditCBSE" target="_blank" rel="noopener noreferrer">Twitter<span>@redditCBSE</span></a>
     </nav>
   </main>
 
   <footer>
-    <span>est. 2013</span>
+    <span>est. 2009</span>
   </footer>
 
   <script>
@@ -232,6 +266,38 @@
       }
 
       renderTheme(getTheme());
+
+      function formatNum(n) {
+        return n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
+      }
+
+      function fillStat(id, url, pick) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        fetch(url, { cache: 'no-store' })
+          .then(function (res) { if (!res.ok) throw new Error(); return res.json(); })
+          .then(function (data) {
+            var n = pick(data);
+            if (n) { el.textContent = formatNum(n); el.hidden = false; }
+          })
+          .catch(function () {});
+      }
+
+      fillStat('redditStat', 'https://www.reddit.com/r/CBSE/about.json', function (d) { return d && d.data && d.data.subscribers; });
+      fillStat('discordStat', 'https://discord.com/api/v9/invites/zkphtqqSdG?with_counts=true', function (d) { return d && d.approximate_member_count; });
+
+      fetch('/api/notices')
+        .then(function (res) { if (!res.ok) throw new Error(); return res.json(); })
+        .then(function (list) {
+          var n = list && list[0];
+          var m = n && /^(\d{4})-(\d{2})-(\d{2})$/.exec(n.date || '');
+          if (!n) return;
+          document.getElementById('latestLink').textContent = n.title;
+          document.getElementById('latestLink').href = '/noticeboard/#' + n.id;
+          document.getElementById('latestDate').textContent = m ? m[3] + '/' + m[2] + '/' + m[1] : '';
+          document.getElementById('latestNotice').hidden = false;
+        })
+        .catch(function () {});
 
       if (themeToggle) {
         themeToggle.addEventListener('click', function () {
